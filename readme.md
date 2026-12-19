@@ -1,7 +1,7 @@
 # Assignment 5 · 白名睿个人简历 + 作品集
 
 《新媒体交互设计》第 5 次作业：**设计并制作自己的个人网站**，内容为「个人简历 + 作品集」，
-数据来自 `info.md` 式的简历信息与四次课程作业 / 代表作链接。
+数据来自 `info.md` 的简历信息与四次课程作业 / 代表作链接。
 
 在线地址：<https://bai1971.github.io/assignment5/>
 
@@ -23,15 +23,27 @@
 ```
 assignment5/
 ├── index.html          首页
-├── index01.html        二级页面
-├── index02.html        二级页面
-├── index03.html        二级页面
-├── index04.html        二级页面
-├── images/             Q 版形象照、favicon
+├── index01.html        二级页面（作品 01）
+├── index02.html        二级页面（作品 02）
+├── index03.html        二级页面（作品 03）
+├── index04.html        二级页面（作品 04）
+├── images/             q-avatar.png / favicon.svg
 ├── other/              site.css / site.js / three.min.js
-├── readme.md           本文件
+├── info.md             简历与作品数据源
+├── readme.md           本文件（项目说明）
+├── Brief.md            任务书
+├── PRD.md              产品需求
+├── Plan.md             实施计划与决策记录
+├── Design.md           视觉与交互设计
+├── Skills.md           用到的能力与工具
+├── Agent.md            行为准则与指挥 AI 的过程
+├── Handoff.md          交接文档
 └── .nojekyll           GitHub Pages 静态直出
 ```
+
+过程文档共 8 份（含 `readme.md`），对应任务书正文列出的 Readme / Brief / PRD / Plan /
+Design / Skills / Agent / Handoff；目录树只画了 5 份，此处按 8 份补齐。
+`info.md` 是首页与二级页文案的唯一数据源，改内容先改它。
 
 ## 技术
 
