@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名睿手记 · 个人博客 · 白名睿作品集</title>
+<meta name="description" content="第 2 次作业要求「用传统方式制作个人博客」。我把它做成了写自己的地方：文章流、分类、标签、归档、关于，加一个能切换的暗色模式，另外有 RSS 和站点地图。">
+<meta name="author" content="白名睿">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="other/site.css">
+<script>
+  try { var t = localStorage.getItem('a5-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t) } catch (e) {}
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">白名睿 <small class="mono">BAI MINGRUI</small></a>
+    <div class="nav-links">
+      <a href="index.html#resume">简历</a>
+      <a href="index.html#works" class="on">作品集</a>
+      <a href="index.html#about">关于</a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="切换明暗主题">☾</button>
+  </div>
+</nav>
+
+<header class="detail-hero">
+  <div class="wrap">
+    <a class="back" href="index.html#works">← 返回作品集</a>
+    <div class="kicker mono">ASSIGNMENT 02 / 个人博客</div>
+    <h1>名睿手记 · 个人博客</h1>
+    <p>第 2 次作业要求「用传统方式制作个人博客」。我把它做成了写自己的地方：文章流、分类、标签、归档、关于，加一个能切换的暗色模式，另外有 RSS 和站点地图。</p>
+    <div class="detail-meta"><span>静态博客</span><span>无框架</span><span>RSS</span></div>
+  </div>
+</header>
+
+<section class="detail-body">
+  <div class="wrap dgrid">
+    <div>
+      <div class="shot v1"><span class="glyph mono">Aa</span></div>
+      <div class="dblock reveal"><h2>做了什么</h2><p>20 篇文章：8 篇写本人真实经历——主持播报、获奖、组织身份、爱好与游戏；12 篇是自己写过的原稿全文，包括学年论文、新闻稿、推文、讲稿、主持词、课程论文与课堂笔记，按发表时的样子照录。文章封面也用脚本逐张绘制。</p><p>首页刊头 + 最新文章流 + 可筛选标签侧栏，另有归档页、标签总览页与关于页。</p></div>
+<div class="dblock reveal"><h2>怎么做的</h2><ul><li>语义化 HTML + 手写 CSS + 原生 JS，<b>不用任何前端框架、无构建步骤、无追踪脚本</b>，全站静态、双击即可打开。</li><li>按年分组 + 按月归档、60 个独立标签详情页、canonical、防闪白脚本、favicon。</li><li><code>feed.xml</code> RSS 订阅、<code>sitemap.xml</code>、<code>robots.txt</code>、<code>404.html</code> 一并补齐，站点可被订阅与检索。</li></ul></div>
+<div class="dblock reveal"><h2>亮点</h2><ul><li>内容与形式统一：一个真正在写自己的博客，不是模板填充的展示页。</li><li>暗色模式、标签筛选、归档三类交互都无需后端。</li><li>从文章正文到封面图，全部是本人原稿或脚本生成，来源清楚。</li></ul></div>
+
+      <div class="pager"><span></span><a href="index02.html" style="text-align:right">下一个作品 →<b>02 · 涵化效果 · 知识交互页</b></a></div>
+    </div>
+    <aside class="dside">
+      <div class="side-card">
+        <h3>作品信息</h3>
+        <div class="side-row"><span>类型</span><span>个人博客</span></div><div class="side-row"><span>技术</span><span>语义化 HTML / CSS / 原生 JS</span></div><div class="side-row"><span>发布</span><span>GitHub Pages</span></div><div class="side-row"><span>轮次</span><span>第 2 次作业</span></div>
+        <a class="btn btn-solid" href="https://bai1971.github.io/assignment2/" target="_blank" rel="noopener">打开博客 ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom mono" style="margin-top:0;border:0;padding-top:0">
+      <span>© 2026 白名睿 · 西北大学新闻传播学院</span>
+      <span><a href="index.html">← 回到首页</a> · 作品 01 / 04</span>
+    </div>
+  </div>
+</footer>
+
+<script src="other/site.js"></script>
+</body>
+</html>

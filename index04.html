@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>openGym 白师定制版 · 白名睿作品集</title>
+<meta name="description" content="在开源健身辅助软件 openGym（AGPL-3.0）基础上加功能，从部署跑通一路做到上线手机：AI 饮食、基础代谢目标、训练内每组动作捕捉，以及带账号后端的用户版。">
+<meta name="author" content="白名睿">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="other/site.css">
+<script>
+  try { var t = localStorage.getItem('a5-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t) } catch (e) {}
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">白名睿 <small class="mono">BAI MINGRUI</small></a>
+    <div class="nav-links">
+      <a href="index.html#resume">简历</a>
+      <a href="index.html#works" class="on">作品集</a>
+      <a href="index.html#about">关于</a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="切换明暗主题">☾</button>
+  </div>
+</nav>
+
+<header class="detail-hero">
+  <div class="wrap">
+    <a class="back" href="index.html#works">← 返回作品集</a>
+    <div class="kicker mono">FINAL PROJECT / 开源软件二次开发</div>
+    <h1>openGym 白师定制版</h1>
+    <p>在开源健身辅助软件 openGym（AGPL-3.0）基础上加功能，从部署跑通一路做到上线手机：AI 饮食、基础代谢目标、训练内每组动作捕捉，以及带账号后端的用户版。</p>
+    <div class="detail-meta"><span>React + Node</span><span>AI 视觉</span><span>PWA</span><span>Passkey</span></div>
+  </div>
+</header>
+
+<section class="detail-body">
+  <div class="wrap dgrid">
+    <div>
+      <div class="shot v4"><span class="glyph mono">Gym</span></div>
+      <div class="dblock reveal"><h2>怎么跑起来的</h2><p>克隆 v1.4.7 后，本机没有 Docker，改为 <code>node --env-file=.env api/server.js</code> 直跑后端，前端 <code>vite build</code>，再写单端口服务托管静态资源并代理 <code>/api</code>。用户版进一步把后端 handler 挂进同一进程，保证 Passkey 与会话 cookie 同一 origin。</p><p>账号体系：WebAuthn / Passkey + 密码登录，第一个注册的人自动成为管理员；启动时自举对外域名，依赖随包携带、本地展开，不依赖远程 npm 源。</p></div>
+<div class="dblock reveal"><h2>加了哪些功能</h2><ul><li><b>AI 饮食记录</b>：拍照发给 OpenAI 兼容视觉接口估算热量与营养结构；Mifflin-St Jeor 公式算 BMR/TDEE；按增肌 / 减脂给出 200 / 350 / 500 kcal 的盈余或缺口，设 1200 kcal 安全下限；六维营养结构评分与改进建议。</li><li><b>摄像头动作捕捉 VBT</b>：纯前端 ZNCC 模板跟踪，不需要模型或密钥，算向心 / 离心速度、幅度、节奏与速度损失，视频不出设备。</li><li><b>接入训练中的每一组</b>：点组号即可测这一组速度，精简指标写回该组行数据，随训练记录进历史、同步到账号；完整曲线留在动作捕捉的「记录」里，两边同一 id 对应。</li><li><b>品牌与 PWA</b>：改为「openGym 白师定制版」，重绘带「白师」字样的图标，manifest 支持 standalone 与 maskable，手机可添加到主屏幕。</li></ul></div>
+<div class="dblock reveal"><h2>边界与如实说明</h2><ul><li>照片、视频原始帧与 AI 密钥都不经过 openGym 服务端，密钥只存浏览器本地。</li><li>饮食记录与 VBT 明细存本机 localStorage，<b>不跟账号同步</b>；换设备需重新配置 AI。</li><li>动作库媒体 © Gym visual，仅随本自托管实例提供，未修改、未复制出应用；代码侧保留上游 AGPL 与署名说明。</li></ul></div>
+
+      <div class="pager"><a href="index03.html">← 上一个作品<b>03 · 无人生还 · 悬疑主题演示</b></a><a href="index.html#works" style="text-align:right">回到作品集 →<b>全部四个作品</b></a></div>
+    </div>
+    <aside class="dside">
+      <div class="side-card">
+        <h3>作品信息</h3>
+        <div class="side-row"><span>类型</span><span>开源软件二次开发</span></div><div class="side-row"><span>技术</span><span>React 19 + Vite + Node + PWA</span></div><div class="side-row"><span>发布</span><span>GitHub Pages / WorkBuddy</span></div><div class="side-row"><span>轮次</span><span>期末项目</span></div>
+        <a class="btn btn-solid" href="https://bai1971.github.io/opengym-baishi/" target="_blank" rel="noopener">打开演示版 ↗</a><a class="btn btn-solid btn-line" href="https://opengym-baishi-user.app.workbuddy.host/?sharecode=IHAQ4CZMB2" target="_blank" rel="noopener">打开用户版（需带 sharecode） ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom mono" style="margin-top:0;border:0;padding-top:0">
+      <span>© 2026 白名睿 · 西北大学新闻传播学院</span>
+      <span><a href="index.html">← 回到首页</a> · 作品 04 / 04</span>
+    </div>
+  </div>
+</footer>
+
+<script src="other/site.js"></script>
+</body>
+</html>
