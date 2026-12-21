@@ -152,6 +152,81 @@
   var badge = mesh(new THREE.BoxGeometry(.24, .12, .025), material(0x8fa8ff, .5), rig, .38, 2.42, .49)
   badge.rotation.z = -.05
 
+  // 捏捏：记录头部网格的原始顶点，按命中点做局部软胶形变
+  var pinchMeshes = []
+  head.traverse(function (object) {
+    if (!object.isMesh || !object.geometry.attributes.position) return
+    var pos = object.geometry.attributes.position
+    pinchMeshes.push({ mesh: object, rest: new Float32Array(pos.array), radius: .5 / Math.max(object.scale.x, object.scale.y, object.scale.z) })
+  })
+  var raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2()
+  var pinch = null, pinchAmount = 0, pinchTarget = 0
+  function beginPinch(e) {
+    var r = host.getBoundingClientRect()
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
+    scene.updateMatrixWorld(true)
+    raycaster.setFromCamera(ndc, camera)
+    var hits = raycaster.intersectObjects(pinchMeshes.map(function (item) { return item.mesh }), false)
+    if (!hits.length) return false
+    var hit = hits.find(function (candidate) {
+      var p = head.worldToLocal(candidate.point.clone())
+      return p.z > .3 && p.y > -.6 && p.y < .5
+    }) || hits[0]
+    var point = head.worldToLocal(hit.point.clone())
+    var right = new THREE.Vector3(1, 0, 0).transformDirection(camera.matrixWorld)
+    var up = new THREE.Vector3(0, 1, 0).transformDirection(camera.matrixWorld)
+    pinchMeshes.forEach(function (item) {
+      if (item === pinchMeshes[pinchMeshes.indexOf(hit.object)]) item.active = true
+      item.center = item.mesh.worldToLocal(hit.point.clone())
+      var localRight = right.clone().transformDirection(item.mesh.matrixWorld.clone().invert())
+      var localUp = up.clone().transformDirection(item.mesh.matrixWorld.clone().invert())
+      item.direction = localRight.addScaledVector(localUp, 0).normalize()
+      item.up = localUp.normalize()
+      item.weight = item.mesh === hit.object ? 1 : .45
+    })
+    pinch = { point: point, startX: e.clientX, startY: e.clientY }
+    pinchTarget = .32
+    setStatus('软胶捏捏 · 松手回弹')
+    return true
+  }
+  function movePinch(e) {
+    if (!pinch) return
+    var dx = Math.max(-70, Math.min(70, e.clientX - pinch.startX))
+    var dy = Math.max(-70, Math.min(70, e.clientY - pinch.startY))
+    pinchTarget = Math.min(.48, .24 + Math.sqrt(dx * dx + dy * dy) * .003)
+    pinchMeshes.forEach(function (item) {
+      item.dragX = dx * .004 * item.weight
+      item.dragY = -dy * .004 * item.weight
+    })
+  }
+  function releasePinch() {
+    if (!pinch) return
+    pinch = null; pinchTarget = 0
+    setStatus('拖拽旋转 · 点击打招呼')
+  }
+  function deformHead() {
+    pinchAmount += (pinchTarget - pinchAmount) * (pinch ? .22 : .12)
+    if (pinchAmount < .001 && !pinch) return
+    pinchMeshes.forEach(function (item) {
+      if (!item.center || !item.direction || !item.up) return
+      var pos = item.mesh.geometry.attributes.position, arr = pos.array
+      var amount = pinchAmount * item.weight
+      var dx = item.dragX || 0, dy = item.dragY || 0
+      for (var i = 0; i < arr.length; i += 3) {
+        var x = item.rest[i], y = item.rest[i + 1], z = item.rest[i + 2]
+        var d = Math.sqrt((x - item.center.x) ** 2 + (y - item.center.y) ** 2 + (z - item.center.z) ** 2)
+        var falloff = Math.max(0, 1 - d / item.radius)
+        falloff = falloff * falloff * (3 - 2 * falloff)
+        var squeeze = amount * falloff
+        arr[i] = x + (item.direction.x * dx + item.up.x * dy - x * .13) * falloff * amount * 3
+        arr[i + 1] = y + (item.direction.y * dx + item.up.y * dy - y * .13) * falloff * amount * 3
+        arr[i + 2] = z + item.direction.z * dx * falloff * amount * 3 - squeeze * .18
+      }
+      pos.needsUpdate = true
+      item.mesh.geometry.computeVertexNormals()
+    })
+  }
+
   var pointer = { x: 0, y: 0 }, drag = { active: false, x: 0, y: 0, startX: 0, startY: 0 }
   var targetRotY = -.14, rotY = -.14, targetRotX = 0, rotX = 0
   var waveStart = -10, jumpStart = -10, clock = new THREE.Clock()
@@ -163,6 +238,13 @@
   function jump() { jumpStart = clock.getElapsedTime(); setStatus('保持热爱，继续上场') }
 
   host.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return
+    if (beginPinch(e)) {
+      drag.active = false
+      host.setPointerCapture && host.setPointerCapture(e.pointerId)
+      host.classList.add('is-dragging')
+      return
+    }
     drag.active = true; drag.x = e.clientX; drag.y = e.clientY
     drag.startX = e.clientX; drag.startY = e.clientY
     host.setPointerCapture && host.setPointerCapture(e.pointerId)
@@ -172,18 +254,20 @@
     var r = host.getBoundingClientRect()
     pointer.x = ((e.clientX - r.left) / r.width - .5) * 2
     pointer.y = ((e.clientY - r.top) / r.height - .5) * 2
+    if (pinch) { movePinch(e); return }
     if (!drag.active) return
     targetRotY += (e.clientX - drag.x) * .012
     targetRotX = Math.max(-.22, Math.min(.22, targetRotX + (e.clientY - drag.y) * .004))
     drag.x = e.clientX; drag.y = e.clientY
   })
   function endDrag(e) {
-    if (!drag.active) return
+    releasePinch()
+    if (!drag.active) { host.classList.remove('is-dragging'); return }
     drag.active = false; host.classList.remove('is-dragging')
     if (e && Math.abs(e.clientX - drag.startX) < 5 && Math.abs(e.clientY - drag.startY) < 5) wave()
   }
   host.addEventListener('pointerup', endDrag)
-  host.addEventListener('pointercancel', function () { drag.active = false; host.classList.remove('is-dragging') })
+  host.addEventListener('pointercancel', function () { releasePinch(); drag.active = false; host.classList.remove('is-dragging') })
   host.addEventListener('dblclick', jump)
   host.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wave() }
@@ -227,8 +311,10 @@
     var jy = jumping ? Math.sin(jumpT / .9 * Math.PI) * .65 : 0
     rig.position.y = jy + (reduced ? 0 : Math.sin(t * 1.8) * .025)
     rig.rotation.z = jumping ? Math.sin(jumpT * 9) * .045 : Math.sin(t * .8) * .012
-    head.rotation.y += ((pointer.x * .16) - head.rotation.y) * .06
-    head.rotation.x += ((pointer.y * .08) - head.rotation.x) * .06
+    head.rotation.y += ((pinch ? 0 : pointer.x * .16) - head.rotation.y) * .06
+    head.rotation.x += ((pinch ? 0 : pointer.y * .08) - head.rotation.x) * .06
+    head.scale.set(1 + pinchAmount * .22, 1 - pinchAmount * .16, 1 - pinchAmount * .08)
+    deformHead()
     eyes.forEach(function (eye) { eye.position.x += ((eye.position.x > 0 ? .34 + pointer.x * .025 : -.34 + pointer.x * .025) - eye.position.x) * .08 })
 
     ring.rotation.z = t * .12
@@ -243,6 +329,6 @@
     host.classList.add('is-ready')
     var fallback = host.parentElement.querySelector('.avatar-fallback')
     if (fallback) fallback.style.opacity = '0'
-    setStatus('拖拽旋转 · 点击打招呼')
+    setStatus('拖拽脸捏一捏 · 松手回弹')
   }, 350)
 })()
