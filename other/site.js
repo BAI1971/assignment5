@@ -109,6 +109,8 @@
   }
   function tickMask() {
     if (!revealLayer) return;
+    // 已交互过且已退场：保持隐藏，不再重建首屏待机圆
+    if (!mask.on && mask.userDriven) return;
     mask.R = maskRadius();
     // 尚无鼠标活动（触屏 / 首屏待机）：圆自己缓慢漂移，reduced 时静态居中。
     // 一旦指针进入就永远交给鼠标驱动：reduced-motion 只取消惯性与拉伸，
@@ -156,12 +158,17 @@
       mask.on = true; mask.leaving = 0; mask.userDriven = true;
     }, { passive: true });
     heroCanvas.addEventListener('mouseleave', function (e) {
-      if (reduced) { mask.on = false; mask.userDriven = false; return; }
       var hr = maskRect();
       var x = e.clientX - hr.left, y = e.clientY - hr.top;
       mask.target.x = x <= 0 ? -420 : x >= hr.width ? hr.width + 420 : x;
       mask.target.y = y <= 0 ? -420 : y >= hr.height ? hr.height + 420 : y;
-      mask.leaving = performance.now() + 900;   // 让圆顺着离开方向飞出去，而不是瞬间消失
+      if (reduced) {
+        // 无动画：直接收成 0 半径隐藏，且保留 userDriven，不能退回待机居中圆
+        mask.on = false; mask.leaving = 0;
+        revealLayer.style.clipPath = 'circle(0px at -400px -400px)';
+      } else {
+        mask.leaving = performance.now() + 900;   // 圆顺着离开方向飞出去再消失
+      }
     });
     // 触屏 / 无头环境没有 mouseenter，用 pointermove 唤醒轨迹驱动
     heroCanvas.addEventListener('pointermove', function (e) {
@@ -417,7 +424,10 @@
     tickPeek();
     tickMagnet();
     tickMarquee();
-    if (mask.leaving && performance.now() > mask.leaving) { mask.on = false; mask.leaving = 0; }
+    if (mask.leaving && performance.now() > mask.leaving) {
+      mask.on = false; mask.leaving = 0;
+      if (revealLayer) revealLayer.style.clipPath = 'circle(0px at -400px -400px)';
+    }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
