@@ -30,6 +30,7 @@
 | Python（内置环境）+ PIL | 图像裁剪压缩、生成脚本、测试脚本 |
 | Node 22 | openGym 后端 / 前端构建、Vite、Vitest |
 | Playwright + 本机 Edge | 无头浏览器回归与截图（无需另装 Chromium） |
+| CDP / WebSocket + 本机 Edge | 新版交互验收：媒体特性覆盖（无头默认 `reduced:true`）、模拟鼠标轨迹验 `clip-path`、分区块截图 |
 | Git（PortableGit）+ `git credential` | GitHub 凭据与提交 |
 | jsDelivr | 取 three.js r160 存到 `other/`，避免运行时 CDN 依赖 |
 
@@ -38,7 +39,9 @@
 | 路径 | 作用 |
 |---|---|
 | `_work/gen_assignment5.py` | 重新生成 4 个二级页 |
-| `_work/a5_local_test.py` | 41 项浏览器回归，`A5_URL` 环境变量可切线上 |
+| `_work/a5_local_test.py` | 41 项浏览器回归，`A5_URL` 环境变量可切线上（主题/氛围音两项不适用于新版首页） |
+| `_work/cdp_a5_verify.py` | 桌面验收：异常、遮罩 circle↔polygon、全区块截图 |
+| `_work/cdp_a5_mobile.py` | 390px 窄屏验收：无溢出、汉堡、3D 舞台 |
 | `_work/deploy_a5.py` | 建仓 + 开启 Pages |
 | `_work/push_all.py` | 推送目录全部文件到 GitHub 仓库 |
 | `.workbuddy/memory/2026-12-19.md` | 本次工作日志与决策记录 |

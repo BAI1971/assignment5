@@ -22,17 +22,19 @@
   camera.position.set(0, 2.45, 9.8)
   camera.lookAt(0, 2.05, 0)
 
-  scene.add(new THREE.HemisphereLight(0xfff4ea, 0x293047, .92))
-  var key = new THREE.DirectionalLight(0xfff3e6, 1.12)
+  // 暖白画布下的灯光：去掉深蓝/蓝绿补光，改用暖灰地面光 + 暖白补光，
+  // 让 0xf3c8aa 的自然肤色正确呈现，而不是被冷色压成深棕。
+  scene.add(new THREE.HemisphereLight(0xfff6ee, 0xc2b5aa, 1.2))
+  var key = new THREE.DirectionalLight(0xfff4e8, 1.42)
   key.position.set(-4, 8, 6)
   key.castShadow = true
   key.shadow.mapSize.set(1024, 1024)
   key.shadow.camera.left = -5; key.shadow.camera.right = 5
   key.shadow.camera.top = 7; key.shadow.camera.bottom = -3
   scene.add(key)
-  var rim = new THREE.DirectionalLight(0x8fa8ff, .78)
+  var rim = new THREE.DirectionalLight(0xe4e9f2, .5)
   rim.position.set(5, 5, -4); scene.add(rim)
-  var fill = new THREE.PointLight(0x4fd6ae, .42, 18)
+  var fill = new THREE.PointLight(0xffe9d8, .55, 18)
   fill.position.set(-4, 1, 3); scene.add(fill)
 
   var root = new THREE.Group()
@@ -72,12 +74,12 @@
 
   // 舞台与光环
   var stage = new THREE.Group(); scene.add(stage)
-  var base = cylinder(material(0x252c3b, .5), stage, 0, -.08, 0, 1.65, 1.8, .18)
+  var base = cylinder(material(0x1a1a1a, .5), stage, 0, -.08, 0, 1.65, 1.8, .18)
   base.receiveShadow = true
-  var ringMat = new THREE.MeshBasicMaterial({ color: 0x8fa8ff, transparent: true, opacity: .7, side: THREE.DoubleSide })
+  var ringMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, side: THREE.DoubleSide })
   var ring = mesh(new THREE.RingGeometry(1.9, 1.925, 80), ringMat, stage, 0, .02, 0)
   ring.rotation.x = -Math.PI / 2
-  var ring2 = mesh(new THREE.RingGeometry(2.15, 2.16, 80), new THREE.MeshBasicMaterial({ color: 0x4fd6ae, transparent: true, opacity: .3, side: THREE.DoubleSide }), stage, 0, .02, 0)
+  var ring2 = mesh(new THREE.RingGeometry(2.15, 2.16, 80), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .12, side: THREE.DoubleSide }), stage, 0, .02, 0)
   ring2.rotation.x = -Math.PI / 2
 
   // 身体：帽衫、帽子、口袋、抽绳
@@ -156,6 +158,8 @@
   var pinchMeshes = []
   head.traverse(function (object) {
     if (!object.isMesh || !object.geometry.attributes.position) return
+    // 头部各部件之间不自投影：否则头发会在脸颊上留下深色块，肤色看起来发暗发脏
+    object.receiveShadow = false
     var pos = object.geometry.attributes.position
     pinchMeshes.push({ mesh: object, rest: new Float32Array(pos.array), radius: .5 / Math.max(object.scale.x, object.scale.y, object.scale.z) })
   })
@@ -319,7 +323,7 @@
 
     ring.rotation.z = t * .12
     ring2.rotation.z = -t * .08
-    ringMat.opacity = .55 + Math.sin(t * 1.5) * .15
+    ringMat.opacity = .22 + Math.sin(t * 1.5) * .06
     renderer.render(scene, camera)
   }
   animate()

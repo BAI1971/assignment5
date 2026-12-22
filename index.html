@@ -3,80 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>白名睿 · 个人简历与作品集 | 新媒体交互设计 作业五</title>
+<title>你好，我是白名睿 · BAI MINGRUI</title>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<meta name="description" content="白名睿，西北大学新闻传播学院 2025 级本科生。个人简历、主持与朗诵经历、组织任职，以及四次课程作业与 openGym 白师定制版作品集。">
+<meta name="description" content="白名睿，西北大学新闻传播学院 2025 级本科生。一个可交互的个人主页：主持与朗诵、组织任职、文字与网页作品。">
 <meta name="author" content="白名睿">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="other/site.css">
-<script>
-  // 防闪白：在样式生效前恢复上次选择的主题
-  try { var t = localStorage.getItem('a5-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t) } catch (e) {}
-  if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
-</script>
+<script>if('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
+<!-- 全局质感与交互层 -->
+<div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span></span></div>
+<div class="curtain" aria-hidden="true"></div>
+
 <nav class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top">白名睿 <small class="mono">BAI MINGRUI</small></a>
+  <div class="nav-in">
+    <a class="brand" href="#top" data-cursor="顶部">白名睿 <span class="brand-en">BAI MINGRUI</span></a>
     <div class="nav-links">
-      <a href="#resume">简历</a>
-      <a href="#works">作品集</a>
-      <a href="#skills">技能</a>
-      <a href="#contact">联系</a>
+      <a href="#about" data-cursor="关于">关于</a>
+      <a href="#avatar" data-cursor="形象">形象</a>
+      <a href="#works" data-cursor="作品">作品</a>
+      <a href="#resume" data-cursor="简历">简历</a>
+      <a href="#contact" data-cursor="联系">联系</a>
     </div>
-    <div class="nav-actions">
-      <button class="icon-btn sound-btn" type="button" aria-label="开启氛围音" aria-pressed="false" title="氛围音（默认关闭）">♪</button>
-      <button class="icon-btn theme-btn" type="button" aria-label="切换明暗主题">☾</button>
-    </div>
+    <div class="nav-meta" aria-hidden="true"><span class="mono" id="clock">--:--:--</span><span class="nav-sep"></span><span class="mono">XI'AN · CN</span></div>
+    <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
 
+<!-- 00 / 签名交互：双层水印 + 鼠标轨迹遮罩 -->
 <header class="hero" id="top">
-  <canvas id="bg3d" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow mono">Assignment 05 · IXD 2026</div>
-      <h1>把做过的事，<br><em>摆在一起。</em></h1>
-      <p class="lede">我是白名睿，西北大学新闻传播学院本科生。台上的主持与朗诵、组织里的材料与会务、课表外写下的文章，还有这学期一次次做出来的网页——这里是它们的总和。</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#works">看四个作品 <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="#resume">先读简历</a>
-      </div>
+  <div class="hero-canvas" id="heroCanvas">
+    <div class="wm wm-back" aria-hidden="true"></div>
+    <h1 class="hero-title back-title">你好，我是白名睿</h1>
+    <div class="hero-reveal" aria-hidden="true">
+      <div class="wm wm-front" aria-hidden="true"></div>
+      <div class="hero-title front-title">HELLO, I'M MINGRUI</div>
     </div>
-    <div class="hero-figure">
-      <div class="avatar-card">
-        <img class="avatar-fallback" src="images/q-avatar.png" alt="白名睿的 Q 版卡通形象：黑色蓬松短发、黑色连帽卫衣、蓝色牛仔裤" width="600" height="822">
-        <div id="avatar3d" class="avatar3d" role="img" tabindex="0" aria-label="白名睿的可交互 3D 形象。拖拽脸部可捏捏变形，松手回弹；拖拽空白处旋转，点击挥手，双击跳跃。"></div>
-        <div class="avatar-hint mono"><span>↔</span> 拖拽脸捏一捏 · 空白处旋转</div>
-        <div class="avatar-status mono" aria-live="polite">正在唤醒 3D 形象…</div>
-      </div>
-      <div class="avatar-tag mono">NWU · 2025<b>新闻传播学院</b></div>
-      <div class="hero-badge mono">INTERACTIVE 3D</div>
-    </div>
+  </div>
+  <div class="hero-foot">
+    <span class="mono">00 / INDEX</span>
+    <span class="hero-tip mono"><i class="dot-live"></i> 移动鼠标，看看另一面</span>
+    <a class="scroll-cue mono" href="#about" data-cursor="向下">向下滚动 <span>↓</span></a>
   </div>
 </header>
 
-<div class="stats">
+<!-- 01 / 关于 -->
+<section class="about" id="about">
   <div class="wrap">
-    <div class="stat"><b><span class="mono" data-count="8">8</span><i>场</i></b><span>主持 / 播报 / 朗诵</span></div>
-    <div class="stat"><b><span class="mono" data-count="5">5</span><i>项</i></b><span>比赛获奖荣誉</span></div>
-    <div class="stat"><b><span class="mono" data-count="20">20</span><i>篇</i></b><span>博客文章与原稿</span></div>
-    <div class="stat"><b><span class="mono" data-count="4">4</span><i>个</i></b><span>上线作品</span></div>
+    <div class="sec-head">
+      <span class="kicker mono">01 / ABOUT</span>
+      <span class="sec-note mono">一个我与你、与这学期作业对话的空间</span>
+    </div>
+    <div class="about-body">
+      <h2 class="display-line" data-split>把做过的事，<br>摆在一起。</h2>
+      <div class="about-cols">
+        <p class="lede">我是白名睿，西北大学新闻传播学院 2025 级本科生，播音与主持艺术专业，长安校区。台上的主持与朗诵、组织里的材料与会务、课表外写下的文章，还有这学期一次次做出来的网页——这里是它们的总和。</p>
+        <div class="about-text">
+          <p>这个页面不打算一次性把所有东西摊给你。鼠标移到哪，哪一层就会被「翻开」；编号是可以点的，卡片是会随着光倾斜的，右下角那个小人能拖、能捏、会挥手。交互不是装饰，是我理解「新媒体」这个词的方式。</p>
+          <p>一个学期里，我从语义化 HTML 和手写 CSS 开始，做到传播学知识交互页、翻页演示，最后在开源健身软件上加 AI 拍照饮食与训练测速。这里放的是过程，不只是结果。</p>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="mono stat-n" data-count="8">8</span><span class="stat-l">场主持 / 播报 / 朗诵</span></div>
+      <div class="stat"><span class="mono stat-n" data-count="5">5</span><span class="stat-l">项比赛获奖荣誉</span></div>
+      <div class="stat"><span class="mono stat-n" data-count="20">20</span><span class="stat-l">篇博客文章与原稿</span></div>
+      <div class="stat"><span class="mono stat-n" data-count="4">4</span><span class="stat-l">个上线作品</span></div>
+    </div>
   </div>
-</div>
+</section>
 
-<section id="resume">
+<!-- 02 / 3D 形象舞台（保留原有 3D 形象与全部交互，改为 HUD 式舞台） -->
+<section class="stage-sec" id="avatar">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="kicker mono">01 / Resume</span><h2>简历</h2></div>
-      <p class="note">话筒、组织、文字与运动，是课表之外时间的主要去向。</p>
+    <div class="sec-head">
+      <span class="kicker mono">02 / FIGURE</span>
+      <span class="sec-note mono">可交互的 3D 形象 · three.js 纯几何建模</span>
+    </div>
+    <div class="stage">
+      <div class="hud hud-tl mono">FIG. 01<br><b>INTERACTIVE AVATAR</b></div>
+      <div class="hud hud-tr mono" id="coord">X 0000&nbsp;&nbsp;Y 0000</div>
+      <div class="hud hud-bl mono">拖拽空白处 旋转<br>拖拽脸部 捏一捏<br>单击 挥手 · 双击 跳跃</div>
+      <div class="hud hud-br mono"><span class="dot-live"></span> <span id="stageState">LIVE</span></div>
+
+      <div class="avatar-stage">
+        <img class="avatar-fallback" src="images/q-avatar.png" alt="白名睿的 Q 版卡通形象：黑色蓬松短发、黑色连帽卫衣、蓝色牛仔裤" width="600" height="822">
+        <div id="avatar3d" class="avatar3d" role="img" tabindex="0" data-cursor="拖动" aria-label="白名睿的可交互 3D 形象：拖拽脸部可捏捏变形，松手回弹；拖拽空白处旋转，点击挥手，双击跳跃。"></div>
+        <div class="avatar-status mono" aria-live="polite">正在唤醒 3D 形象…</div>
+      </div>
+    </div>
+    <p class="stage-cap mono">黑色连帽卫衣 · 蓝色牛仔裤 · 自然肤色 · 视线跟随光标</p>
+  </div>
+</section>
+
+<!-- 03 / 作品：mimo 式编号列表 + hover 浮动预览 -->
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker mono">03 / WORKS</span>
+      <span class="sec-note mono">四次作业，一个期末项目 · 悬停查看，点击进入</span>
+    </div>
+    <h2 class="works-h display-line" data-split>Selected Works</h2>
+    <div class="work-list" id="workList">
+
+      <a class="work-row" href="index01.html" data-shot="images/work-01.jpg" data-cursor="查看">
+        <span class="wr-no mono">01</span>
+        <span class="wr-main"><b>名睿手记 · 个人博客</b><small>语义化 HTML + 手写 CSS + 原生 JS，20 篇文章、归档、标签与 RSS</small></span>
+        <span class="wr-tag mono">ASSIGNMENT 02</span>
+        <span class="wr-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="work-row" href="index02.html" data-shot="images/work-02.jpg" data-cursor="查看">
+        <span class="wr-no mono">02</span>
+        <span class="wr-main"><b>涵化效果 · 知识交互页</b><small>实验台、讯息系统分析、时间轴、小测与一支原创短片</small></span>
+        <span class="wr-tag mono">ASSIGNMENT 03</span>
+        <span class="wr-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="work-row" href="index03.html" data-shot="images/work-03.jpg" data-cursor="查看">
+        <span class="wr-no mono">03</span>
+        <span class="wr-main"><b>无人生还 · 悬疑主题演示</b><small>红黑白剪影，8 页横向翻页幻灯片，小士兵随进度消失</small></span>
+        <span class="wr-tag mono">ASSIGNMENT 04</span>
+        <span class="wr-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="work-row" href="index04.html" data-shot="images/work-04.jpg" data-cursor="查看">
+        <span class="wr-no mono">04</span>
+        <span class="wr-main"><b>openGym 白师定制版</b><small>AI 拍照饮食、基础代谢目标、每组 VBT 测速与 PWA，带账号后端</small></span>
+        <span class="wr-tag mono">FINAL PROJECT</span>
+        <span class="wr-go" aria-hidden="true">↗</span>
+      </a>
+
+    </div>
+    <div class="peek" aria-hidden="true"><img alt="" src="images/work-01.jpg" width="800" height="500"><span class="peek-label mono">PREVIEW</span></div>
+  </div>
+</section>
+
+<!-- 04 / 简历：可折叠编号块 -->
+<section class="resume" id="resume">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker mono">04 / RESUME</span>
+      <span class="sec-note mono">话筒、组织、文字与运动，是课表之外时间的主要去向</span>
     </div>
     <div class="resume-grid">
-      <aside class="info-card reveal">
-        <h3>基本信息</h3>
+      <aside class="info-card">
+        <h3>基本信息 <span class="mono">/ PROFILE</span></h3>
         <div class="info-row"><span>学校</span><span>西北大学 · 新闻传播学院</span></div>
         <div class="info-row"><span>专业</span><span>播音与主持艺术</span></div>
         <div class="info-row"><span>年级</span><span>2025 级本科生</span></div>
@@ -84,193 +158,78 @@
         <div class="info-row"><span>校区</span><span>长安校区 · 西安</span></div>
         <div class="info-row"><span>组织</span><span>院团委组织部（满一年）</span></div>
         <div class="info-row"><span>社团</span><span>齐越社 · 副社长</span></div>
-        <div class="tags">
-          <span class="tag">主持 / 播报</span><span class="tag">朗诵 / 配音</span>
-          <span class="tag">新闻写作</span><span class="tag">网页设计</span>
-          <span class="tag">骑行 / 羽毛球</span><span class="tag">健身</span>
-        </div>
+        <div class="tags"><span class="tag">主持 / 播报</span><span class="tag">朗诵 / 配音</span><span class="tag">新闻写作</span><span class="tag">网页设计</span><span class="tag">骑行 / 羽毛球</span><span class="tag">健身</span></div>
       </aside>
 
-      <div class="resume-blocks">
-        <div class="block reveal">
-          <h3><span class="num mono">A</span>舞台与赛场</h3>
-          <ul>
+      <div class="accordion" id="accordion">
+        <div class="acc-item open">
+          <button class="acc-head" type="button" aria-expanded="true"><span class="mono acc-no">A</span><span class="acc-title">舞台与赛场</span><span class="mono acc-sign">−</span></button>
+          <div class="acc-body"><div class="acc-inner"><ul>
             <li><b>八场现场</b>：校园舞蹈大赛、校舞会、毕业音乐会暨十佳歌手大赛、团干部素质能力大赛颁奖仪式、峡口红叶季乡村振兴演出、校田径运动会播音员；唐诗主题活动朗诵《唐时明月照我心》，与播音与主持艺术专业同学现场赏读《唐诗里的西咸》。</li>
             <li><b>学术会议主持</b>：2026 年 12 月 4 日，主持西北大学首届研究生「学术三分钟」演讲比赛决赛（长安校区）。</li>
             <li><b>五项荣誉</b>：第六届国际大学生配音大赛影视剧与广告组国家级一等奖、第八届中华经典诵读大赛西北大学赛区决赛一等奖（《蜀道难》）、第九届「广播之声」艺术节西安市级初赛金奖、第八届丝路朗诵大会陕西省总展演二等奖、军训「优秀参训学生」。</li>
-          </ul>
+          </ul></div></div>
         </div>
-        <div class="block reveal">
-          <h3><span class="num mono">B</span>组织与社团</h3>
-          <ul>
+        <div class="acc-item">
+          <button class="acc-head" type="button" aria-expanded="false"><span class="mono acc-no">B</span><span class="acc-title">组织与社团</span><span class="mono acc-sign">+</span></button>
+          <div class="acc-body"><div class="acc-inner"><ul>
             <li><b>院团委组织部</b>，任职满一年：会务、材料整理、评奖评优协助。</li>
             <li><b>齐越社副社长</b>；习语薪悟政治理论学习小组组员兼组长；新闻传播学院第五期青马班成员；西咸融媒新青年团队成员。</li>
             <li><b>齐越社 2026 纳新演出</b>：参与配音串烧《声演百幕》，演绎《怒火重案》片段；参演朗诵《闪耀吧，青春的火光》。</li>
-          </ul>
+          </ul></div></div>
         </div>
-        <div class="block reveal">
-          <h3><span class="num mono">C</span>内容创作与推普实践</h3>
-          <ul>
+        <div class="acc-item">
+          <button class="acc-head" type="button" aria-expanded="false"><span class="mono acc-no">C</span><span class="acc-title">内容创作与推普实践</span><span class="mono acc-sign">+</span></button>
+          <div class="acc-body"><div class="acc-inner"><ul>
             <li><b>「唐诗里的西咸」融媒共创</b>：作为学生代表在第十四届陕西省阅读文化节西咸新区分会场分享实践成果；参与系列内容策划、出镜表达、摄影与文字编辑。该系列累计走访 12 处文化地标、产出 15 集短视频，全网播放量超过 100 万。</li>
             <li><b>西北大学「启声」团队</b>：赴平利开展「五进」推普实践，参与乡村学堂朗诵指导、普通话表达教学与语言国情调研；在村播基地结合自身游戏主播运营经验，分享平台算法逻辑与内容节奏把控。</li>
-          </ul>
+          </ul></div></div>
         </div>
-        <div class="block reveal">
-          <h3><span class="num mono">D</span>平时在做的事</h3>
-          <ul>
+        <div class="acc-item">
+          <button class="acc-head" type="button" aria-expanded="false"><span class="mono acc-no">D</span><span class="acc-title">平时在做的事</span><span class="mono acc-sign">+</span></button>
+          <div class="acc-body"><div class="acc-inner"><ul>
             <li><b>写</b>：20 篇博客文章，其中 12 篇是自己写过的原稿全文——学年论文、新闻稿、推文、讲稿、主持词、课程论文与课堂笔记。</li>
             <li><b>动</b>：骑行、羽毛球、健身。</li>
             <li><b>玩</b>：CS2 完美平台 S，三角洲行动 S1 战场统帅、S2 三角洲巅峰。</li>
-          </ul>
+          </ul><p class="quote">「该做的事做完，想玩的事玩明白。」</p></div></div>
         </div>
-        <div class="quote reveal">「该做的事做完，想玩的事玩明白。」</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="works" id="works">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="kicker mono">02 / Portfolio</span><h2>四次作业，一个期末项目</h2></div>
-      <p class="note">从传统方式写个人博客，到在开源软件上加功能。点开每一张卡片看做法。</p>
-    </div>
-    <div class="work-grid">
-
-      <a class="work-card reveal" href="index01.html">
-        <div class="work-visual v1">
-          <img class="work-shot" src="images/work-01.jpg" alt="「名睿手记」个人博客首页截图" width="800" height="500" loading="lazy">
-          <span class="chip mono">ASSIGNMENT 02</span>
-          <span class="idx mono">01</span>
-          <div class="work-peek"><span class="mono">HOW IT'S BUILT</span><p>语义化 HTML + 手写 CSS + 原生 JS，20 篇文章、归档、标签与 RSS。</p></div>
-        </div>
-        <div class="work-body">
-          <h3>名睿手记 · 个人博客</h3>
-          <p>语义化 HTML + 手写 CSS + 原生 JS，20 篇文章、归档、标签、RSS 与暗色模式，不借助前端框架。</p>
-          <div class="work-meta">
-            <div class="work-tags"><span class="mini">静态博客</span><span class="mini">无框架</span></div>
-            <span class="go">查看 →</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="work-card reveal" href="index02.html">
-        <div class="work-visual v2">
-          <img class="work-shot" src="images/work-02.jpg" alt="「涵化效果」交互讲解页首屏截图" width="800" height="500" loading="lazy">
-          <span class="chip mono">ASSIGNMENT 03</span>
-          <span class="idx mono">02</span>
-          <div class="work-peek"><span class="mono">HOW IT'S BUILT</span><p>传播学涵化效果交互讲解：实验台、讯息系统分析、时间轴与原创短片。</p></div>
-        </div>
-        <div class="work-body">
-          <h3>涵化效果 · 知识交互页</h3>
-          <p>传播学「涵化效果」交互讲解：实验台、讯息系统分析、时间轴、小测与一支原创短片。</p>
-          <div class="work-meta">
-            <div class="work-tags"><span class="mini">交互叙事</span><span class="mini">数据可视化</span></div>
-            <span class="go">查看 →</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="work-card reveal" href="index03.html">
-        <div class="work-visual v3">
-          <img class="work-shot" src="images/work-03.jpg" alt="「无人生还」悬疑主题演示首页截图" width="800" height="500" loading="lazy">
-          <span class="chip mono">ASSIGNMENT 04</span>
-          <span class="idx mono">03</span>
-          <div class="work-peek"><span class="mono">HOW IT'S BUILT</span><p>红黑白剪影，8 页横向翻页幻灯片，键盘与点击翻页、小士兵随进度消失。</p></div>
-        </div>
-        <div class="work-body">
-          <h3>无人生还 · 悬疑主题演示</h3>
-          <p>《喜鹊谋杀案》式红黑白剪影，8 页横向翻页幻灯片，键盘与点击翻页、小士兵随进度消失。</p>
-          <div class="work-meta">
-            <div class="work-tags"><span class="mini">单文件 HTML</span><span class="mini">翻页动效</span></div>
-            <span class="go">查看 →</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="work-card reveal" href="index04.html">
-        <div class="work-visual v4">
-          <img class="work-shot" src="images/work-04.jpg" alt="openGym 白师定制版动作库界面截图" width="800" height="500" loading="lazy">
-          <span class="chip mono">FINAL PROJECT</span>
-          <span class="idx mono">04</span>
-          <div class="work-peek"><span class="mono">HOW IT'S BUILT</span><p>在开源健身软件上加 AI 拍照饮食、基础代谢目标、每组 VBT 测速与 PWA。</p></div>
-        </div>
-        <div class="work-body">
-          <h3>openGym 白师定制版</h3>
-          <p>在开源健身软件上加 AI 拍照饮食、基础代谢目标、训练内每组 VBT 测速与 PWA，带账号后端上线。</p>
-          <div class="work-meta">
-            <div class="work-tags"><span class="mini">React + Node</span><span class="mini">AI 视觉</span><span class="mini">PWA</span></div>
-            <span class="go">查看 →</span>
-          </div>
-        </div>
-      </a>
-
-    </div>
+<!-- 05 / 技能巨字 + 速度感应跑马灯 -->
+<section class="skills" id="skills">
+  <div class="sec-head wrap"><span class="kicker mono">05 / TOOLKIT</span><span class="sec-note mono">从写稿到做网页，一点点攒起来的</span></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+  <div class="wrap skill-cols">
+    <div class="skill-col"><span class="mono">01</span><h3>表达与内容</h3><p>台上讲、稿里写、镜头前说，是花时间最多的一块。</p><div class="skill-tags"><span>主持 / 播报</span><span>朗诵 / 配音</span><span>新闻写作</span><span>推文 / 讲稿</span></div></div>
+    <div class="skill-col"><span class="mono">02</span><h3>网页与交互</h3><p>一个学期从静态博客做到能在开源软件上加功能的项目。</p><div class="skill-tags"><span>HTML / CSS / JS</span><span>three.js</span><span>React + Vite</span><span>Node</span><span>PWA</span></div></div>
+    <div class="skill-col"><span class="mono">03</span><h3>组织与协作</h3><p>会务、材料、评奖评优与融媒共创，习惯把流程理清楚再动手。</p><div class="skill-tags"><span>会务 / 材料</span><span>评奖评优</span><span>内容策划</span><span>摄影 / 编辑</span></div></div>
   </div>
 </section>
 
-<section id="skills">
+<!-- 06 / 联系 -->
+<footer class="contact" id="contact">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="kicker mono">03 / Skills</span><h2>手上有的工具</h2></div>
-      <p class="note">从写稿到做网页，都是课上和课下一点点攒起来的。</p>
+    <div class="sec-head"><span class="kicker mono">06 / CONTACT</span><span class="sec-note mono">聊点什么，或者看看别的</span></div>
+    <h2 class="contact-h display-line" data-split>一起做点什么。</h2>
+    <p class="contact-p">《新媒体交互设计》第 5 次作业：个人简历 + 作品集。下面是这学期做过的页面和课程作品站。</p>
+    <div class="contact-actions">
+      <a class="btn-magnet" href="https://github.com/BAI1971/assignment5" target="_blank" rel="noopener" data-cursor="源码"><span>看这个站的源码 <i aria-hidden="true">↗</i></span></a>
+      <a class="btn-plain" href="#top" data-cursor="顶部">回到顶部 ↑</a>
     </div>
-    <div class="skill-grid">
-      <div class="skill-card reveal">
-        <span class="skill-no mono">01</span>
-        <h3>表达与内容</h3>
-        <p>台上讲、稿里写、镜头前说，是花时间最多的一块。</p>
-        <div class="skill-tags"><span>主持 / 播报</span><span>朗诵 / 配音</span><span>新闻写作</span><span>推文 / 讲稿</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <span class="skill-no mono">02</span>
-        <h3>网页与交互</h3>
-        <p>一个学期从静态博客做到能在开源软件上加功能的项目。</p>
-        <div class="skill-tags"><span>HTML / CSS / JS</span><span>three.js</span><span>React + Vite</span><span>Node</span><span>PWA</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <span class="skill-no mono">03</span>
-        <h3>组织与协作</h3>
-        <p>会务、材料、评奖评优与融媒共创，习惯把流程理清楚再动手。</p>
-        <div class="skill-tags"><span>会务 / 材料</span><span>评奖评优</span><span>内容策划</span><span>摄影 / 编辑</span></div>
-      </div>
-    </div>
-    <div class="tool-line reveal">
-      <span class="mono">TOOLKIT</span>
-      <div class="tool-chips"><span>GitHub Pages</span><span>VS Code</span><span>剪映</span><span>Python</span><span>AI 辅助开发</span></div>
-    </div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="contact-panel reveal">
-      <div>
-        <span class="kicker mono">04 / Contact</span>
-        <h3>聊点什么，或者看看别的。</h3>
-        <p>《新媒体交互设计》第 5 次作业：个人简历 + 作品集。下面是这学期做过的页面和课程作品站。</p>
-      </div>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="https://github.com/BAI1971/assignment5" target="_blank" rel="noopener">看这个站的源码 <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="#top">回到顶部 ↑</a>
-      </div>
-    </div>
-    <div class="foot-top">
-      <div>
-        <h3>白名睿 · BAI MINGRUI</h3>
-        <p>西北大学新闻传播学院 2025 级本科生，长安校区，西安。<br>《新媒体交互设计》第 5 次作业：个人简历 + 作品集。</p>
-      </div>
-      <div class="foot-links">
-        <a href="https://bai1971.github.io/assignment2/" target="_blank" rel="noopener">作业 2</a>
-        <a href="https://bai1971.github.io/assignment3/" target="_blank" rel="noopener">作业 3</a>
-        <a href="https://bai1971.github.io/assignment4/" target="_blank" rel="noopener">作业 4</a>
-        <a href="https://bai1971.github.io/opengym-baishi/" target="_blank" rel="noopener">openGym</a>
-        <a href="https://nwu-newmedia-2026.pages.dev/" target="_blank" rel="noopener">课程作品站</a>
-      </div>
+    <div class="foot-links">
+      <a href="https://bai1971.github.io/assignment2/" target="_blank" rel="noopener">作业 2 <span>↗</span></a>
+      <a href="https://bai1971.github.io/assignment3/" target="_blank" rel="noopener">作业 3 <span>↗</span></a>
+      <a href="https://bai1971.github.io/assignment4/" target="_blank" rel="noopener">作业 4 <span>↗</span></a>
+      <a href="https://bai1971.github.io/opengym-baishi/" target="_blank" rel="noopener">openGym <span>↗</span></a>
+      <a href="https://nwu-newmedia-2026.pages.dev/" target="_blank" rel="noopener">课程作品站 <span>↗</span></a>
     </div>
     <div class="foot-bottom mono">
       <span>© 2026 白名睿 · 西北大学新闻传播学院</span>
-      <span>HTML + CSS + JS · three.js 3D 形象 · GitHub Pages</span>
+      <span>HTML + CSS + JS · three.js · GitHub Pages</span>
+      <span class="mono" id="footCoord">34°N / 108°E</span>
     </div>
   </div>
 </footer>

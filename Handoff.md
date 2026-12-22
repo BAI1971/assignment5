@@ -15,7 +15,7 @@
 
 ```
 assignment5/
-├── index.html            首页：简历 + 4 张作品卡 + 技能墙 + 联系区 + 数据条
+├── index.html            首页：签名遮罩 Hero + 关于 + 3D 形象舞台 + 编号作品列表 + 折叠简历 + 技能 + 联系
 ├── index01.html          作品 01 名睿手记 · 个人博客（作业 2）
 ├── index02.html          作品 02 涵化效果 · 知识交互页（作业 3）
 ├── index03.html          作品 03 无人生还 · 悬疑主题演示（作业 4）
@@ -26,7 +26,7 @@ assignment5/
 │   └── work-01..04.jpg   四个作品的真实页面截图（800×500，卡片缩略图）
 ├── other/
 │   ├── site.css          全站样式与 CSS 变量、响应式、动效降级
-│   ├── site.js           主题、渐显、导航高亮、进度条、计数、氛围音、three.js 装饰
+│   ├── site.js           签名遮罩、自定义光标、hover 预览、磁吸、逐字浮现、跑马灯、折叠、HUD、转场
 │   ├── avatar3d.js       3D 角色建模、灯光、拖拽旋转、挥手、跳跃、捏脸变形
 │   └── three.min.js      three.js r160（本地，无运行时 CDN 依赖）
 ├── info.md               简历与作品数据源
@@ -70,9 +70,17 @@ python _work/a5_local_test.py
 A5_URL='https://bai1971.github.io/assignment5/' python _work/a5_local_test.py
 ```
 
-共 41 项：首页与 4 个二级页、静态资源、three.js 初始化、渐显 / 导航高亮 / 计数、
-主题记忆、390px 手机无溢出、无 JS 降级、外链 href、无控制台异常。
-截图输出在 `_work/shots_a5/`（本地）与 `_work/shots_a5_live/`（线上），供目视核对。
+旧版 41 项断言中「明暗主题」「氛围音」两项不适用于新版首页（新版为单暖白画布、无氛围音），
+遇到这两项失败属预期。新版首页以 CDP 验收为准：
+
+```sh
+python _work/cdp_a5_verify.py    # 桌面 1440px：异常、遮罩 circle↔polygon、全区块截图
+python _work/cdp_a5_mobile.py    # 390px 窄屏：无横向溢出、汉堡、3D 舞台、首屏
+```
+
+验收结论：0 个控制台异常；`innerWidth == scrollWidth`（桌面 1410 / 窄屏 390，均无横向溢出）；
+静止为 `circle(...)`、快速移动为拉伸 `polygon(...)`、停下回弹成圆；3D 角色 `is-ready`。
+截图输出在 `shots/a5-new-*.png` 与 `shots/a5-m-*.png`，供目视核对。
 
 ## 部署流程
 
@@ -91,7 +99,7 @@ GH_TOKEN=... REPO=assignment5 ROOT=assignment5 MESSAGE="..." python _work/push_a
 
 ## 状态与数据
 
-- 无后端、无数据库；唯一浏览器端状态是主题偏好 `localStorage['a5-theme']`（`light` / `dark`）。
+- 无后端、无数据库、无浏览器端持久化状态（新版为单暖白画布，不再做明暗主题与偏好记忆）。
 - openGym 用户版的账号数据、饮食记录、VBT 明细**都不在本站**，各存在各自实例里，互不相通。
 - 本站不加载外部字体、不请求外部 API；`three.min.js` 已本地化。
 
@@ -109,8 +117,8 @@ GH_TOKEN=... REPO=assignment5 ROOT=assignment5 MESSAGE="..." python _work/push_a
 ## 课堂汇报要点（17~18 周）
 
 1. **先讲判断**：为什么 openGym 不整体当作业交，而作为第 4 个代表作——扣题 + 覆盖 React/Node 技术栈。
-2. **再走站点**：首页简历三块（舞台赛场 / 组织社团 / 平时在做的事）→ 数据条 → 4 张作品卡 → 点开任一二级页看「做法 / 亮点 / 作品信息 / 外链」。
-3. **演示交互**：明暗主题、滚动渐显、数字计数、3D 角色拖拽旋转 / 点击挥手 / 双击跳跃 / 鼠标视线跟随、three.js 背景视差，顺带说明无 JS / 减少动态效果的降级设计。
+2. **再走站点**：Hero 遮罩 → 关于 → 3D 形象舞台 → 编号作品列表 → 折叠简历 → 技能巨字 → 联系；点开任一作品看「做法 / 亮点 / 作品信息 / 外链」。
+3. **演示交互**：移动鼠标展示圆↔拉伸胶囊的透视遮罩、作品行 hover 浮动预览与点击遮幕转场、逐字浮现、磁吸按钮、速度感应跑马灯、3D 角色拖拽旋转 / 点击挥手 / 双击跳跃 / 捏捏变形，顺带说明触屏 / 减少动态效果 / 无 WebGL / 无 JS 的降级设计。
 4. **讲过程**：`Brief → PRD → Plan → Design → Skills → Agent → Handoff` 这条文档链，重点讲 `Agent.md` 的真实指令链与 `Plan.md` 的决策 / 踩坑记录。
 5. **压轴 openGym**：AI 饮食、训练内每组测速、VBT、用户版部署——演示版链接兜底，用户版展示完整功能。
 6. **如实收尾**：版权边界、AI 设置不同步、文档数量矛盾的处理，不夸大。
