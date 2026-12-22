@@ -30,6 +30,13 @@
 
   window.addEventListener('pointermove', function (e) {
     mouse.x = e.clientX; mouse.y = e.clientY;
+    // 保险：无论事件被哪一层元素截获，只要指针在 hero 内就把遮罩交给鼠标驱动
+    var r = hero && hero.getBoundingClientRect();
+    if (r && r.bottom > 0 && r.top < window.innerHeight &&
+        e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+      setMaskTarget(e.clientX, e.clientY);
+      mask.on = true; mask.leaving = 0; mask.userDriven = true;
+    }
   }, { passive: true });
   window.addEventListener('scroll', function () {
     scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -103,9 +110,10 @@
   function tickMask() {
     if (!revealLayer) return;
     mask.R = maskRadius();
-    // 尚无鼠标活动（触屏 / 无头 / 首屏待机）：圆自己缓慢漂移；
-    // reduced-motion 则静态居中。一旦真实指针进入，立即切换为轨迹驱动。
-    if (!mask.userDriven || reduced) {
+    // 尚无鼠标活动（触屏 / 首屏待机）：圆自己缓慢漂移，reduced 时静态居中。
+    // 一旦指针进入就永远交给鼠标驱动：reduced-motion 只取消惯性与拉伸，
+    // 不该把「跟随鼠标」这个交互反馈本身关掉。
+    if (!mask.userDriven) {
       var r = maskRect(), ax, ay;
       // 窄屏把待机圆下移，避免和中文主标题糊在一起
       var cy = r.width < 720 ? .58 : .46;
@@ -115,8 +123,11 @@
         ax = r.width * (.5 + Math.sin(mask.auto) * .22);
         ay = r.height * (cy + Math.cos(mask.auto * .73) * .16);
       }
-      lerpTrail(ax, ay, reduced ? 1 : .06);
+      lerpTrail(ax, ay, reduced ? .5 : .06);
       mask.on = true;
+    } else if (reduced) {
+      // 圆形直接跟手，无递减阻尼 / 胶囊拉伸 / 回弹
+      for (var q = 0; q < 6; q++) { mask.pts[q].x = mask.target.x; mask.pts[q].y = mask.target.y; }
     } else {
       lerpTrail(mask.target.x, mask.target.y);
     }
@@ -135,31 +146,28 @@
   if (heroCanvas && revealLayer) {
     var r0 = maskRect();
     initPts(r0.width * .5, r0.height * .46);
-    if (!reduced) {
-      heroCanvas.addEventListener('mouseenter', function (e) {
-        var hr = maskRect();
-        initPts(e.clientX - hr.left, e.clientY - hr.top);
-        mask.on = true; mask.leaving = 0; mask.userDriven = true;
-      });
-      heroCanvas.addEventListener('mousemove', function (e) {
-        if (mask.on) { setMaskTarget(e.clientX, e.clientY); mask.userDriven = true; }
-      }, { passive: true });
-      heroCanvas.addEventListener('mouseleave', function (e) {
-        var hr = maskRect();
-        var x = e.clientX - hr.left, y = e.clientY - hr.top;
-        mask.target.x = x <= 0 ? -420 : x >= hr.width ? hr.width + 420 : x;
-        mask.target.y = y <= 0 ? -420 : y >= hr.height ? hr.height + 420 : y;
-        mask.leaving = performance.now() + 900;   // 让圆顺着离开方向飞出去，而不是瞬间消失
-      });
-      // 触屏 / 无头环境没有 mouseenter，用 pointermove 唤醒轨迹驱动
-      heroCanvas.addEventListener('pointermove', function (e) {
-        if (mask.userDriven) return;
-        if (e.pointerType === 'touch' || e.pointerType === 'mouse') {
-          setMaskTarget(e.clientX, e.clientY);
-          mask.userDriven = true; mask.on = true;
-        }
-      }, { passive: true });
-    }
+    heroCanvas.addEventListener('mouseenter', function (e) {
+      var hr = maskRect();
+      initPts(e.clientX - hr.left, e.clientY - hr.top);
+      mask.on = true; mask.leaving = 0; mask.userDriven = true;
+    });
+    heroCanvas.addEventListener('mousemove', function (e) {
+      setMaskTarget(e.clientX, e.clientY);
+      mask.on = true; mask.leaving = 0; mask.userDriven = true;
+    }, { passive: true });
+    heroCanvas.addEventListener('mouseleave', function (e) {
+      if (reduced) { mask.on = false; mask.userDriven = false; return; }
+      var hr = maskRect();
+      var x = e.clientX - hr.left, y = e.clientY - hr.top;
+      mask.target.x = x <= 0 ? -420 : x >= hr.width ? hr.width + 420 : x;
+      mask.target.y = y <= 0 ? -420 : y >= hr.height ? hr.height + 420 : y;
+      mask.leaving = performance.now() + 900;   // 让圆顺着离开方向飞出去，而不是瞬间消失
+    });
+    // 触屏 / 无头环境没有 mouseenter，用 pointermove 唤醒轨迹驱动
+    heroCanvas.addEventListener('pointermove', function (e) {
+      setMaskTarget(e.clientX, e.clientY);
+      mask.on = true; mask.leaving = 0; mask.userDriven = true;
+    }, { passive: true });
   }
 
   /* ================= 3. 自定义光标：点 + 延迟环（difference 混合） ================= */
