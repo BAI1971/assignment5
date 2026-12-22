@@ -17,15 +17,20 @@
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"><i></i></div>
 <nav class="nav">
   <div class="wrap">
     <a class="brand" href="#top">白名睿 <small class="mono">BAI MINGRUI</small></a>
     <div class="nav-links">
       <a href="#resume">简历</a>
       <a href="#works">作品集</a>
-      <a href="#about">关于</a>
+      <a href="#skills">技能</a>
+      <a href="#contact">联系</a>
     </div>
-    <button class="theme-btn" type="button" aria-label="切换明暗主题">☾</button>
+    <div class="nav-actions">
+      <button class="icon-btn sound-btn" type="button" aria-label="开启氛围音" aria-pressed="false" title="氛围音（默认关闭）">♪</button>
+      <button class="icon-btn theme-btn" type="button" aria-label="切换明暗主题">☾</button>
+    </div>
   </div>
 </nav>
 
@@ -134,8 +139,10 @@
 
       <a class="work-card reveal" href="index01.html">
         <div class="work-visual v1">
+          <img class="work-shot" src="images/work-01.jpg" alt="「名睿手记」个人博客首页截图" width="800" height="500" loading="lazy">
           <span class="chip mono">ASSIGNMENT 02</span>
-          <span class="glyph mono">Aa</span><span class="idx mono">01</span>
+          <span class="idx mono">01</span>
+          <div class="work-peek"><span class="mono">HOW IT'S BUILT</span><p>语义化 HTML + 手写 CSS + 原生 JS，20 篇文章、归档、标签与 RSS。</p></div>
         </div>
         <div class="work-body">
           <h3>名睿手记 · 个人博客</h3>
@@ -149,8 +156,10 @@
 
       <a class="work-card reveal" href="index02.html">
         <div class="work-visual v2">
+          <img class="work-shot" src="images/work-02.jpg" alt="「涵化效果」交互讲解页首屏截图" width="800" height="500" loading="lazy">
           <span class="chip mono">ASSIGNMENT 03</span>
-          <span class="glyph mono">涵</span><span class="idx mono">02</span>
+          <span class="idx mono">02</span>
+          <div class="work-peek"><span class="mono">HOW IT'S BUILT</span><p>传播学涵化效果交互讲解：实验台、讯息系统分析、时间轴与原创短片。</p></div>
         </div>
         <div class="work-body">
           <h3>涵化效果 · 知识交互页</h3>
@@ -164,8 +173,10 @@
 
       <a class="work-card reveal" href="index03.html">
         <div class="work-visual v3">
+          <img class="work-shot" src="images/work-03.jpg" alt="「无人生还」悬疑主题演示首页截图" width="800" height="500" loading="lazy">
           <span class="chip mono">ASSIGNMENT 04</span>
-          <span class="glyph mono">08</span><span class="idx mono">03</span>
+          <span class="idx mono">03</span>
+          <div class="work-peek"><span class="mono">HOW IT'S BUILT</span><p>红黑白剪影，8 页横向翻页幻灯片，键盘与点击翻页、小士兵随进度消失。</p></div>
         </div>
         <div class="work-body">
           <h3>无人生还 · 悬疑主题演示</h3>
@@ -179,8 +190,10 @@
 
       <a class="work-card reveal" href="index04.html">
         <div class="work-visual v4">
+          <img class="work-shot" src="images/work-04.jpg" alt="openGym 白师定制版动作库界面截图" width="800" height="500" loading="lazy">
           <span class="chip mono">FINAL PROJECT</span>
-          <span class="glyph mono">Gym</span><span class="idx mono">04</span>
+          <span class="idx mono">04</span>
+          <div class="work-peek"><span class="mono">HOW IT'S BUILT</span><p>在开源健身软件上加 AI 拍照饮食、基础代谢目标、每组 VBT 测速与 PWA。</p></div>
         </div>
         <div class="work-body">
           <h3>openGym 白师定制版</h3>
@@ -196,8 +209,52 @@
   </div>
 </section>
 
-<footer id="about">
+<section id="skills">
   <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker mono">03 / Skills</span><h2>手上有的工具</h2></div>
+      <p class="note">从写稿到做网页，都是课上和课下一点点攒起来的。</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <span class="skill-no mono">01</span>
+        <h3>表达与内容</h3>
+        <p>台上讲、稿里写、镜头前说，是花时间最多的一块。</p>
+        <div class="skill-tags"><span>主持 / 播报</span><span>朗诵 / 配音</span><span>新闻写作</span><span>推文 / 讲稿</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-no mono">02</span>
+        <h3>网页与交互</h3>
+        <p>一个学期从静态博客做到能在开源软件上加功能的项目。</p>
+        <div class="skill-tags"><span>HTML / CSS / JS</span><span>three.js</span><span>React + Vite</span><span>Node</span><span>PWA</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-no mono">03</span>
+        <h3>组织与协作</h3>
+        <p>会务、材料、评奖评优与融媒共创，习惯把流程理清楚再动手。</p>
+        <div class="skill-tags"><span>会务 / 材料</span><span>评奖评优</span><span>内容策划</span><span>摄影 / 编辑</span></div>
+      </div>
+    </div>
+    <div class="tool-line reveal">
+      <span class="mono">TOOLKIT</span>
+      <div class="tool-chips"><span>GitHub Pages</span><span>VS Code</span><span>剪映</span><span>Python</span><span>AI 辅助开发</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div>
+        <span class="kicker mono">04 / Contact</span>
+        <h3>聊点什么，或者看看别的。</h3>
+        <p>《新媒体交互设计》第 5 次作业：个人简历 + 作品集。下面是这学期做过的页面和课程作品站。</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://github.com/BAI1971/assignment5" target="_blank" rel="noopener">看这个站的源码 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
     <div class="foot-top">
       <div>
         <h3>白名睿 · BAI MINGRUI</h3>

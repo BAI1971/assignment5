@@ -1,6 +1,7 @@
 /* assignment5 · 交互与动效（原生 JS，无框架）
-   1) 主题切换  2) 滚动渐显 / 导航高亮 / 数字计数
-   3) three.js hero 装饰背景：缓慢旋转的线框多面体 + 点阵，跟随鼠标轻微视差。
+   1) 主题切换  2) 滚动进度条 / 渐显 / 导航高亮 / 数字计数
+   3) 氛围音：Web Audio 现场合成，无外部音频，默认关闭、点击才开启
+   4) three.js hero 装饰背景：缓慢旋转的线框多面体 + 点阵，跟随鼠标轻微视差。
       WebGL 不可用时自动降级为静态渐变，不影响任何内容。 */
 (function () {
   'use strict'
@@ -25,6 +26,17 @@
     syncThemeBtn()
   })
 
+  /* ---------- 滚动进度条 ---------- */
+  var bar = document.querySelector('.progress i')
+  function progress() {
+    if (!bar) return
+    var h = document.documentElement.scrollHeight - window.innerHeight
+    bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%'
+  }
+  window.addEventListener('scroll', progress, { passive: true })
+  window.addEventListener('resize', progress)
+  progress()
+
   /* ---------- reveal + nav highlight + counters ---------- */
   var reveals = document.querySelectorAll('.reveal')
   if ('IntersectionObserver' in window) {
@@ -46,7 +58,7 @@
         links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id) })
       })
     }, { rootMargin: '-40% 0px -55%' })
-    document.querySelectorAll('section[id]').forEach(function (s) { so.observe(s) })
+    document.querySelectorAll('section[id], footer[id]').forEach(function (s) { so.observe(s) })
   }
 
   function countUp(el) {
@@ -142,6 +154,64 @@
     }
     loop()
   }
+  /* ---------- 氛围音：Web Audio 现场合成，无外部音频文件，默认关闭 ---------- */
+  var ambient = null
+  function buildAmbient() {
+    var AC = window.AudioContext || window.webkitAudioContext
+    if (!AC) return null
+    var ctx
+    try { ctx = new AC() } catch (e) { return null }
+    var master = ctx.createGain()
+    master.gain.value = 0
+    master.connect(ctx.destination)
+    var pad = ctx.createGain()
+    pad.gain.value = 1
+    pad.connect(master)
+    var lp = ctx.createBiquadFilter()
+    lp.type = 'lowpass'; lp.frequency.value = 460; lp.Q.value = .4
+    lp.connect(pad)
+    // 三个轻微失谐的低频正弦，叠成柔和的和声垫
+    ;[[110, .24], [164.81, .13], [220, .07]].forEach(function (pair) {
+      var o = ctx.createOscillator(), g = ctx.createGain()
+      o.type = 'sine'; o.frequency.value = pair[0]; g.gain.value = pair[1]
+      o.connect(g); g.connect(lp); o.start()
+    })
+    // 极缓慢的音量起伏，像呼吸；调制 pad 而非 master，关闭时能真正静音
+    var lfo = ctx.createOscillator(), lfoG = ctx.createGain()
+    lfo.frequency.value = .07; lfoG.gain.value = .12
+    lfo.connect(lfoG); lfoG.connect(pad.gain); lfo.start()
+    // 低通白噪当作空气感
+    var len = Math.floor(ctx.sampleRate * 2)
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate)
+    var data = buf.getChannelData(0)
+    for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * .5
+    var noise = ctx.createBufferSource(); noise.buffer = buf; noise.loop = true
+    var nf = ctx.createBiquadFilter(); nf.type = 'lowpass'; nf.frequency.value = 300
+    var ng = ctx.createGain(); ng.gain.value = .05
+    noise.connect(nf); nf.connect(ng); ng.connect(pad); noise.start()
+    return { ctx: ctx, master: master }
+  }
+  function setSound(on) {
+    var b = document.querySelector('.sound-btn')
+    if (on && !ambient) ambient = buildAmbient()
+    if (!ambient) on = false
+    else {
+      var g = ambient.master.gain, now = ambient.ctx.currentTime
+      if (ambient.ctx.state === 'suspended') ambient.ctx.resume()
+      g.cancelScheduledValues(now)
+      g.setValueAtTime(g.value, now)
+      g.linearRampToValueAtTime(on ? .035 : 0, now + (on ? 1.4 : .55))
+    }
+    if (b) {
+      b.setAttribute('aria-pressed', String(!!on))
+      b.setAttribute('aria-label', on ? '关闭氛围音' : '开启氛围音')
+    }
+  }
+  var sbtn = document.querySelector('.sound-btn')
+  if (sbtn) sbtn.addEventListener('click', function () {
+    setSound(sbtn.getAttribute('aria-pressed') !== 'true')
+  })
+
   // three.min.js 与 site.js 同批加载；延后一拍确保全局 THREE 就绪
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate)
   else decorate()

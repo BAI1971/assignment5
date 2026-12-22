@@ -15,17 +15,19 @@
 
 ```
 assignment5/
-├── index.html            首页：简历 + 4 张作品卡 + 数据条
+├── index.html            首页：简历 + 4 张作品卡 + 技能墙 + 联系区 + 数据条
 ├── index01.html          作品 01 名睿手记 · 个人博客（作业 2）
 ├── index02.html          作品 02 涵化效果 · 知识交互页（作业 3）
 ├── index03.html          作品 03 无人生还 · 悬疑主题演示（作业 4）
 ├── index04.html          作品 04 openGym 白师定制版（期末项目）
 ├── images/
 │   ├── q-avatar.png      Q 版形象照（600×822）
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── work-01..04.jpg   四个作品的真实页面截图（800×500，卡片缩略图）
 ├── other/
 │   ├── site.css          全站样式与 CSS 变量、响应式、动效降级
-│   ├── site.js           主题、渐显、导航高亮、计数、three.js 装饰
+│   ├── site.js           主题、渐显、导航高亮、进度条、计数、氛围音、three.js 装饰
+│   ├── avatar3d.js       3D 角色建模、灯光、拖拽旋转、挥手、跳跃、捏脸变形
 │   └── three.min.js      three.js r160（本地，无运行时 CDN 依赖）
 ├── info.md               简历与作品数据源
 ├── readme.md             项目说明
@@ -108,7 +110,7 @@ GH_TOKEN=... REPO=assignment5 ROOT=assignment5 MESSAGE="..." python _work/push_a
 
 1. **先讲判断**：为什么 openGym 不整体当作业交，而作为第 4 个代表作——扣题 + 覆盖 React/Node 技术栈。
 2. **再走站点**：首页简历三块（舞台赛场 / 组织社团 / 平时在做的事）→ 数据条 → 4 张作品卡 → 点开任一二级页看「做法 / 亮点 / 作品信息 / 外链」。
-3. **演示交互**：明暗主题、滚动渐显、数字计数、three.js 背景视差，顺带说明无 JS / 减少动态效果的降级设计。
+3. **演示交互**：明暗主题、滚动渐显、数字计数、3D 角色拖拽旋转 / 点击挥手 / 双击跳跃 / 鼠标视线跟随、three.js 背景视差，顺带说明无 JS / 减少动态效果的降级设计。
 4. **讲过程**：`Brief → PRD → Plan → Design → Skills → Agent → Handoff` 这条文档链，重点讲 `Agent.md` 的真实指令链与 `Plan.md` 的决策 / 踩坑记录。
 5. **压轴 openGym**：AI 饮食、训练内每组测速、VBT、用户版部署——演示版链接兜底，用户版展示完整功能。
 6. **如实收尾**：版权边界、AI 设置不同步、文档数量矛盾的处理，不夸大。
