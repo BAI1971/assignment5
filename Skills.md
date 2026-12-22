@@ -42,6 +42,10 @@
 | `_work/a5_local_test.py` | 41 项浏览器回归，`A5_URL` 环境变量可切线上（主题/氛围音两项不适用于新版首页） |
 | `_work/cdp_a5_verify.py` | 桌面验收：异常、遮罩 circle↔polygon、全区块截图 |
 | `_work/cdp_a5_mobile.py` | 390px 窄屏验收：无溢出、汉堡、3D 舞台 |
+| `_work/cdp_a5_v2.py` | 重排版综合验收：结构、章节刻度、双向经历索引、视差、邮箱复制、reduce 环境、窄屏 |
+| `_work/cdp_a5_reduced.py` | reduced-motion 下遮罩跟随 / 离开消失 / 再次进入的专项回归 |
+| `_work/cdp_a5_mhero.py` | 窄屏首屏快速截图，核对标题与待机圆 |
+| `_work/push_a5.py` | 经 GitHub Git Data API 同步首页与样式/脚本/缩略图/文档到 Pages |
 | `_work/deploy_a5.py` | 建仓 + 开启 Pages |
 | `_work/push_all.py` | 推送目录全部文件到 GitHub 仓库 |
 | `.workbuddy/memory/2026-12-19.md` | 本次工作日志与决策记录 |

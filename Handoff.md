@@ -15,7 +15,7 @@
 
 ```
 assignment5/
-├── index.html            首页：签名遮罩 Hero + 关于 + 3D 形象舞台 + 编号作品列表 + 折叠简历 + 技能 + 联系
+├── index.html            首页：Hero + About Me + 3D 舞台 + 个人经历 + 个人作品 + 联系方式
 ├── index01.html          作品 01 名睿手记 · 个人博客（作业 2）
 ├── index02.html          作品 02 涵化效果 · 知识交互页（作业 3）
 ├── index03.html          作品 03 无人生还 · 悬疑主题演示（作业 4）
@@ -26,7 +26,7 @@ assignment5/
 │   └── work-01..04.jpg   四个作品的真实页面截图（800×500，卡片缩略图）
 ├── other/
 │   ├── site.css          全站样式与 CSS 变量、响应式、动效降级
-│   ├── site.js           签名遮罩、自定义光标、hover 预览、磁吸、逐字浮现、跑马灯、折叠、HUD、转场
+│   ├── site.js           签名遮罩、自定义光标、hover 预览、逐字浮现、跑马灯、HUD、转场、章节刻度、视差、经历索引、倾斜、邮箱复制
 │   ├── avatar3d.js       3D 角色建模、灯光、拖拽旋转、挥手、跳跃、捏脸变形
 │   └── three.min.js      three.js r160（本地，无运行时 CDN 依赖）
 ├── info.md               简历与作品数据源
@@ -70,17 +70,21 @@ python _work/a5_local_test.py
 A5_URL='https://bai1971.github.io/assignment5/' python _work/a5_local_test.py
 ```
 
-旧版 41 项断言中「明暗主题」「氛围音」两项不适用于新版首页（新版为单暖白画布、无氛围音），
-遇到这两项失败属预期。新版首页以 CDP 验收为准：
+旧版 41 项断言中「明暗主题」「氛围音」「可折叠简历」「技能墙」等项不适用于新版首页，
+遇到这些失败属预期。新版首页以 CDP 验收为准：
 
 ```sh
-python _work/cdp_a5_verify.py    # 桌面 1440px：异常、遮罩 circle↔polygon、全区块截图
-python _work/cdp_a5_mobile.py    # 390px 窄屏：无横向溢出、汉堡、3D 舞台、首屏
+python _work/cdp_a5_v2.py        # 综合：结构、滚动交互、双向索引、邮箱复制、reduce 环境、390px 窄屏
+python _work/cdp_a5_verify.py    # 遮罩 circle↔polygon 与桌面全区块截图
+python _work/cdp_a5_reduced.py   # reduced-motion 环境下跟随 / 离开消失 / 再次进入
+python _work/cdp_a5_mhero.py     # 只截窄屏首屏，核对标题与待机圆
 ```
 
-验收结论：0 个控制台异常；`innerWidth == scrollWidth`（桌面 1410 / 窄屏 390，均无横向溢出）；
-静止为 `circle(...)`、快速移动为拉伸 `polygon(...)`、停下回弹成圆；3D 角色 `is-ready`。
-截图输出在 `shots/a5-new-*.png` 与 `shots/a5-m-*.png`，供目视核对。
+验收结论：0 个控制台异常；`innerWidth == scrollWidth`（桌面 1440 / 窄屏 390，均无横向溢出）；
+静止为 `circle(...)`、快速移动为拉伸 `polygon(...)`、停下回弹成圆；鼠标离开后隐藏且不回居中；
+章节刻度与导航随滚动高亮；经历分组索引 A→B→C→D→E 双向切换、条目 1→5 逐个点亮；
+分割线逐块展开、巨字视差随滚动变化；3D 角色 `is-ready`。
+截图输出在 `shots/a5v2-*.png` 与 `shots/a5-new-*.png`，供目视核对。
 
 ## 部署流程
 
@@ -117,8 +121,8 @@ GH_TOKEN=... REPO=assignment5 ROOT=assignment5 MESSAGE="..." python _work/push_a
 ## 课堂汇报要点（17~18 周）
 
 1. **先讲判断**：为什么 openGym 不整体当作业交，而作为第 4 个代表作——扣题 + 覆盖 React/Node 技术栈。
-2. **再走站点**：Hero 遮罩 → 关于 → 3D 形象舞台 → 编号作品列表 → 折叠简历 → 技能巨字 → 联系；点开任一作品看「做法 / 亮点 / 作品信息 / 外链」。
-3. **演示交互**：移动鼠标展示圆↔拉伸胶囊的透视遮罩、作品行 hover 浮动预览与点击遮幕转场、逐字浮现、磁吸按钮、速度感应跑马灯、3D 角色拖拽旋转 / 点击挥手 / 双击跳跃 / 捏捏变形，顺带说明触屏 / 减少动态效果 / 无 WebGL / 无 JS 的降级设计。
+2. **再走站点**：Hero 遮罩 → About Me → 3D 形象舞台 → 个人经历 → 个人作品 → 联系方式；点开任一作品看「做法 / 亮点 / 作品信息 / 外链」。
+3. **演示交互**：移动鼠标展示圆↔拉伸胶囊的透视遮罩、作品行 hover 浮动预览与点击遮幕转场、逐字浮现、速度感应跑马灯、往下滚动展示章节刻度 / 分割线展开 / 巨字视差 / 经历分组索引与逐个点亮 / 卡片 3D 倾斜、邮箱一键复制，以及 3D 角色拖拽旋转 / 点击挥手 / 双击跳跃 / 捏捏变形，顺带说明触屏 / 减少动态效果 / 无 WebGL / 无 JS 的降级设计。
 4. **讲过程**：`Brief → PRD → Plan → Design → Skills → Agent → Handoff` 这条文档链，重点讲 `Agent.md` 的真实指令链与 `Plan.md` 的决策 / 踩坑记录。
 5. **压轴 openGym**：AI 饮食、训练内每组测速、VBT、用户版部署——演示版链接兜底，用户版展示完整功能。
 6. **如实收尾**：版权边界、AI 设置不同步、文档数量矛盾的处理，不夸大。

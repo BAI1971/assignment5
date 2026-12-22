@@ -117,13 +117,14 @@
     // 不该把「跟随鼠标」这个交互反馈本身关掉。
     if (!mask.userDriven) {
       var r = maskRect(), ax, ay;
-      // 窄屏把待机圆下移，避免和中文主标题糊在一起
-      var cy = r.width < 720 ? .58 : .46;
+      // 窄屏把待机圆下移并收窄漂移幅度，避免压住中文主标题、也别把圆内英文标题裁掉
+      var narrow = r.width < 720;
+      var cy = narrow ? .66 : .46;
       if (reduced) { ax = r.width * .5; ay = r.height * cy; }
       else {
         mask.auto += .006;
-        ax = r.width * (.5 + Math.sin(mask.auto) * .22);
-        ay = r.height * (cy + Math.cos(mask.auto * .73) * .16);
+        ax = r.width * (.5 + Math.sin(mask.auto) * (narrow ? .06 : .22));
+        ay = r.height * (cy + Math.cos(mask.auto * .73) * (narrow ? .03 : .16));
       }
       lerpTrail(ax, ay, reduced ? .5 : .06);
       mask.on = true;
@@ -264,7 +265,7 @@
   document.querySelectorAll('[data-split]').forEach(splitChars);
 
   // 自动给成组元素加 reveal，并做轻微 stagger
-  ['.stat', '.work-row', '.skill-col', '.info-card', '.accordion', '.stage', '.about-cols', '.marquee', '.contact-p', '.contact-actions'].forEach(function (sel) {
+  ['.stat', '.work-row', '.skill-col', '.info-card', '.accordion', '.stage', '.about-cols', '.marquee', '.contact-p', '.contact-actions', '.sec-head', '.work-extra'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el, i) {
       el.classList.add('reveal');
       if (!reduced) el.style.transitionDelay = (i % 4) * .07 + 's';
@@ -277,7 +278,12 @@
     }, { threshold: .1, rootMargin: '0px 0px -40px' });
     revealEls.forEach(function (el) { io.observe(el); });
   } else revealEls.forEach(function (el) { el.classList.add('in'); });
-  setTimeout(function () { revealEls.forEach(function (el) { el.classList.add('in'); }); }, 3000); // 兜底：无头/打印不留白
+  // 兜底：无头/打印不留白，但只处理视口内的，别把远处区块的滚动展开动画提前放完
+  setTimeout(function () {
+    revealEls.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 1.2) el.classList.add('in');
+    });
+  }, 3000);
 
   function countUp(el) {
     var target = +el.getAttribute('data-count'), dur = 1000, t0 = null;
@@ -377,7 +383,7 @@
   var track = document.getElementById('marqueeTrack');
   var marqueeOffset = 0, halfWidth = 0;
   if (track) {
-    var words = ['交互设计', '主持 / 朗诵', 'HTML · CSS · JS', 'three.js', '内容创作', 'React + Vite'];
+    var words = ['ABOUT ME', 'EXPERIENCE', 'WORKS', 'CONTACT', '交互设计', 'three.js'];
     var group = words.map(function (w) { return '<span>' + w + '</span><i>✳</i>'; }).join('');
     track.innerHTML = group + group;
     halfWidth = track.scrollWidth / 2;
@@ -415,11 +421,125 @@
     setTimeout(function () { clearInterval(stateTimer); }, 8000);
   }
 
+  /* ================= 11. 章节刻度：随滚动高亮并联动导航 ================= */
+  var railItems = [].slice.call(document.querySelectorAll('.rail-item'));
+  var railSections = railItems.map(function (a) { return document.getElementById(a.getAttribute('data-rail')); });
+  var lastRail = -2;
+  function tickRail() {
+    if (!railItems.length) return;
+    var probe = window.innerHeight * .42, idx = -1, i;
+    for (i = 0; i < railSections.length; i++) {
+      var s = railSections[i];
+      if (!s) continue;
+      var r = s.getBoundingClientRect();
+      if (r.top <= probe && r.bottom > probe) { idx = i; break; }
+    }
+    if (idx === lastRail) return;
+    lastRail = idx;
+    railItems.forEach(function (a, j) { a.classList.toggle('on', j === idx); });
+    var href = idx >= 0 ? '#' + railItems[idx].getAttribute('data-rail') : '';
+    navLinks.forEach(function (a) { a.classList.toggle('on', !!href && a.getAttribute('href') === href); });
+  }
+
+  /* ================= 12. 滚动视差巨字 ================= */
+  var parallaxEls = [].slice.call(document.querySelectorAll('[data-parallax]'));
+  function tickParallax() {
+    if (!parallaxEls.length) return;
+    var vh = window.innerHeight, scale = reduced ? .45 : 1;
+    var narrow = window.innerWidth < 720;   // 窄屏不做横向位移，避免撑宽视口
+    for (var i = 0; i < parallaxEls.length; i++) {
+      var el = parallaxEls[i], r = el.getBoundingClientRect();
+      if (narrow) { if (el.style.transform) el.style.transform = ''; continue; }
+      if (r.bottom < -240 || r.top > vh + 240) continue;
+      var k = (r.top + r.height / 2 - vh / 2) / vh;
+      var amp = (+el.getAttribute('data-parallax') || 40) * scale;
+      el.style.transform = 'translate3d(' + (k * amp).toFixed(1) + 'px,0,0)';
+    }
+  }
+
+  /* ================= 13. 个人经历：滚动点亮 + sticky 分组索引 ================= */
+  var expItems = [].slice.call(document.querySelectorAll('.exp-item'));
+  var expIndexN = document.getElementById('expIndexN');
+  var expIndexT = document.getElementById('expIndexT');
+  var expIndexBar = document.getElementById('expIndexBar');
+  var lastExpIdx = -1;
+  var expSec = document.getElementById('experience');
+  function tickExp() {
+    if (!expItems.length || !expSec) return;
+    var sr = expSec.getBoundingClientRect();
+    if (sr.bottom < 0 || sr.top > window.innerHeight) return;  // 只在经历区可见时驱动
+    var probe = window.innerHeight * .42, idx = 0, i;
+    for (i = 0; i < expItems.length; i++) {
+      if (expItems[i].getBoundingClientRect().top <= probe) idx = i;
+    }
+    if (idx === lastExpIdx) return;   // 双向：向下推进、向上回滚都会更新
+    lastExpIdx = idx;
+    expItems.forEach(function (el, j) { el.classList.toggle('lit', j <= idx); });
+    if (expIndexN) expIndexN.textContent = expItems[idx].getAttribute('data-exp');
+    if (expIndexT) expIndexT.textContent = expItems[idx].getAttribute('data-title');
+    if (expIndexBar) expIndexBar.style.width = ((idx + 1) / expItems.length * 100) + '%';
+  }
+
+  /* ================= 14. 经历卡片 3D 倾斜 ================= */
+  if (canHover && !reduced) {
+    document.querySelectorAll('.tilt').forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - .5;
+        var dy = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(900px) rotateX(' + (-dy * 4).toFixed(2) + 'deg) rotateY(' + (dx * 5).toFixed(2) + 'deg)';
+      }, { passive: true });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  /* ================= 15. 邮箱复制反馈 ================= */
+  var copyBtn = document.getElementById('copyMail');
+  var mailNote = document.getElementById('mailNote');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = '2247024901@qq.com', span = copyBtn.querySelector('span');
+      function done(ok) {
+        if (mailNote) mailNote.textContent = ok ? '已复制，去粘贴吧' : '已选中，按 Ctrl+C 复制';
+        if (span) span.textContent = ok ? '已复制 ✓' : '手动复制';
+        if (!ok) {
+          // 剪贴板不可用时至少把地址选好，不让按钮变成死路
+          try {
+            var ml = document.getElementById('mailLink');
+            if (ml && window.getSelection) {
+              var rg = document.createRange(); rg.selectNodeContents(ml);
+              var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rg);
+            }
+          } catch (err) { /* 忽略 */ }
+        }
+        setTimeout(function () {
+          if (mailNote) mailNote.textContent = '点击邮箱可直接写信';
+          if (span) span.textContent = '复制邮箱';
+        }, 2600);
+      }
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta); done(ok);
+        } catch (err) { done(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else fallback();
+    });
+  }
+
   /* ================= 主循环 ================= */
   function loop() {
     tickMask();
     tickCursor();
     tickScroll();
+    tickRail();
+    tickParallax();
+    tickExp();
     tickClock();
     tickPeek();
     tickMagnet();

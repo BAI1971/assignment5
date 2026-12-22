@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>你好，我是白名睿 · BAI MINGRUI</title>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<meta name="description" content="白名睿，西北大学新闻传播学院 2025 级本科生。一个可交互的个人主页：主持与朗诵、组织任职、文字与网页作品。">
+<meta name="description" content="白名睿，西北大学新闻传播学院 2025 级播音与主持艺术专业本科生。一个可交互的个人主页：个人经历、个人作品与联系方式。">
 <meta name="author" content="白名睿">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="other/site.css">
@@ -25,15 +25,23 @@
     <a class="brand" href="#top" data-cursor="顶部">白名睿 <span class="brand-en">BAI MINGRUI</span></a>
     <div class="nav-links">
       <a href="#about" data-cursor="关于">关于</a>
-      <a href="#avatar" data-cursor="形象">形象</a>
+      <a href="#experience" data-cursor="经历">经历</a>
       <a href="#works" data-cursor="作品">作品</a>
-      <a href="#resume" data-cursor="简历">简历</a>
       <a href="#contact" data-cursor="联系">联系</a>
     </div>
     <div class="nav-meta" aria-hidden="true"><span class="mono" id="clock">--:--:--</span><span class="nav-sep"></span><span class="mono">XI'AN · CN</span></div>
     <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
+
+<!-- 右侧章节刻度：随滚动高亮，可点击跳转 -->
+<div class="rail" aria-label="章节导航">
+  <a class="rail-item" href="#about" data-rail="about" data-cursor="关于"><span>01</span><i></i></a>
+  <a class="rail-item" href="#avatar" data-rail="avatar" data-cursor="形象"><span>02</span><i></i></a>
+  <a class="rail-item" href="#experience" data-rail="experience" data-cursor="经历"><span>03</span><i></i></a>
+  <a class="rail-item" href="#works" data-rail="works" data-cursor="作品"><span>04</span><i></i></a>
+  <a class="rail-item" href="#contact" data-rail="contact" data-cursor="联系"><span>05</span><i></i></a>
+</div>
 
 <!-- 00 / 签名交互：双层水印 + 鼠标轨迹遮罩 -->
 <header class="hero" id="top">
@@ -52,20 +60,19 @@
   </div>
 </header>
 
-<!-- 01 / 关于 -->
+<!-- 01 / About Me -->
 <section class="about" id="about">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker mono">01 / ABOUT</span>
-      <span class="sec-note mono">一个我与你、与这学期作业对话的空间</span>
+      <span class="kicker mono">01 / ABOUT ME</span>
+      <span class="sec-note mono">BAI MINGRUI · XI'AN</span>
     </div>
+    <h2 class="display-line" data-split data-parallax="110">About Me</h2>
     <div class="about-body">
-      <h2 class="display-line" data-split>把做过的事，<br>摆在一起。</h2>
       <div class="about-cols">
-        <p class="lede">我是白名睿，西北大学新闻传播学院 2025 级本科生，播音与主持艺术专业，长安校区。台上的主持与朗诵、组织里的材料与会务、课表外写下的文章，还有这学期一次次做出来的网页——这里是它们的总和。</p>
+        <p class="lede">我是白名睿，西北大学新闻传播学院 2025 级播音与主持艺术专业本科生。现为齐越艺术社副社长、新闻传播学院团委组织部副部长。热爱羽毛球、健身、骑行，游戏打得也还行。</p>
         <div class="about-text">
-          <p>这个页面不打算一次性把所有东西摊给你。鼠标移到哪，哪一层就会被「翻开」；编号是可以点的，卡片是会随着光倾斜的，右下角那个小人能拖、能捏、会挥手。交互不是装饰，是我理解「新媒体」这个词的方式。</p>
-          <p>一个学期里，我从语义化 HTML 和手写 CSS 开始，做到传播学知识交互页、翻页演示，最后在开源健身软件上加 AI 拍照饮食与训练测速。这里放的是过程，不只是结果。</p>
+          <p>台上讲、稿里写、镜头前说，是花时间最多的一块；课表之外，也把时间交给球场、公路和健身房。往下滚动，看看做过的事、做过的东西，以及怎么找到我。</p>
         </div>
       </div>
     </div>
@@ -78,7 +85,7 @@
   </div>
 </section>
 
-<!-- 02 / 3D 形象舞台（保留原有 3D 形象与全部交互，改为 HUD 式舞台） -->
+<!-- 02 / 3D 形象舞台（保留原有 3D 形象与全部交互） -->
 <section class="stage-sec" id="avatar">
   <div class="wrap">
     <div class="sec-head">
@@ -101,14 +108,110 @@
   </div>
 </section>
 
-<!-- 03 / 作品：mimo 式编号列表 + hover 浮动预览 -->
+<!-- 03 / 个人经历：奖项与经历合并，sticky 分组 + 滚动点亮 -->
+<section class="experience" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker mono">03 / EXPERIENCE</span>
+      <span class="sec-note mono">舞台、荣誉、组织、创作，按线索合在一起</span>
+    </div>
+    <h2 class="display-line exp-h" data-split data-parallax="-130">个人经历</h2>
+
+    <div class="exp-grid">
+      <aside class="exp-aside">
+        <div class="exp-index">
+          <span class="mono exp-index-k">NOW READING</span>
+          <span class="exp-index-n mono" id="expIndexN">A</span>
+          <span class="exp-index-t" id="expIndexT">舞台与赛场</span>
+          <span class="exp-index-bar"><i id="expIndexBar"></i></span>
+        </div>
+        <div class="info-card">
+          <h3>基本信息 <span class="mono">/ PROFILE</span></h3>
+          <div class="info-row"><span>学校</span><span>西北大学 · 新闻传播学院</span></div>
+          <div class="info-row"><span>专业</span><span>播音与主持艺术</span></div>
+          <div class="info-row"><span>年级</span><span>2025 级本科生</span></div>
+          <div class="info-row"><span>学号</span><span class="mono">2025106140</span></div>
+          <div class="info-row"><span>校区</span><span>长安校区 · 西安</span></div>
+          <div class="info-row"><span>组织</span><span>院团委组织部（满一年）</span></div>
+          <div class="info-row"><span>社团</span><span>齐越社 · 副社长</span></div>
+          <div class="tags"><span class="tag">主持 / 播报</span><span class="tag">朗诵 / 配音</span><span class="tag">新闻写作</span><span class="tag">网页设计</span><span class="tag">骑行 / 羽毛球</span><span class="tag">健身</span></div>
+        </div>
+      </aside>
+
+      <div class="exp-list" id="expList">
+        <article class="exp-item" data-exp="A" data-title="舞台与赛场">
+          <div class="exp-item-in tilt">
+            <div class="exp-item-head"><span class="mono exp-no">A / 01</span><span class="mono exp-meta">STAGE</span></div>
+            <h3>舞台与赛场</h3>
+            <ul>
+              <li><b>八场现场</b>：校园舞蹈大赛、校舞会、毕业音乐会暨十佳歌手大赛、团干部素质能力大赛颁奖仪式、峡口红叶季乡村振兴演出、校田径运动会播音员；唐诗主题活动朗诵《唐时明月照我心》，与播音与主持艺术专业同学现场赏读《唐诗里的西咸》。</li>
+              <li><b>学术会议主持</b>：2026 年 12 月 4 日，主持西北大学首届研究生「学术三分钟」演讲比赛决赛（长安校区）。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-item" data-exp="B" data-title="荣誉奖项">
+          <div class="exp-item-in tilt">
+            <div class="exp-item-head"><span class="mono exp-no">B / 02</span><span class="mono exp-meta">AWARDS</span></div>
+            <h3>荣誉奖项</h3>
+            <ul>
+              <li><b>国家级一等奖</b>：第六届国际大学生配音大赛，影视剧与广告组。</li>
+              <li><b>校级决赛一等奖</b>：第八届中华经典诵读大赛西北大学赛区（《蜀道难》）。</li>
+              <li><b>市级金奖</b>：第九届「广播之声」艺术节西安市级初赛。</li>
+              <li><b>省级二等奖</b>：第八届丝路朗诵大会陕西省总展演。</li>
+              <li><b>军训「优秀参训学生」</b>。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-item" data-exp="C" data-title="组织与社团">
+          <div class="exp-item-in tilt">
+            <div class="exp-item-head"><span class="mono exp-no">C / 03</span><span class="mono exp-meta">ORGANIZATION</span></div>
+            <h3>组织与社团</h3>
+            <ul>
+              <li><b>院团委组织部</b>，任职满一年：会务、材料整理、评奖评优协助。</li>
+              <li><b>齐越社副社长</b>；习语薪悟政治理论学习小组组员兼组长；新闻传播学院第五期青马班成员；西咸融媒新青年团队成员。</li>
+              <li><b>齐越社 2026 纳新演出</b>：参与配音串烧《声演百幕》，演绎《怒火重案》片段；参演朗诵《闪耀吧，青春的火光》。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-item" data-exp="D" data-title="内容创作与推普">
+          <div class="exp-item-in tilt">
+            <div class="exp-item-head"><span class="mono exp-no">D / 04</span><span class="mono exp-meta">CREATION</span></div>
+            <h3>内容创作与推普实践</h3>
+            <ul>
+              <li><b>「唐诗里的西咸」融媒共创</b>：作为学生代表在第十四届陕西省阅读文化节西咸新区分会场分享实践成果；参与系列内容策划、出镜表达、摄影与文字编辑。该系列累计走访 12 处文化地标、产出 15 集短视频，全网播放量超过 100 万。</li>
+              <li><b>西北大学「启声」团队</b>：赴平利开展「五进」推普实践，参与乡村学堂朗诵指导、普通话表达教学与语言国情调研；在村播基地结合自身游戏主播运营经验，分享平台算法逻辑与内容节奏把控。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-item" data-exp="E" data-title="平时在做的事">
+          <div class="exp-item-in tilt">
+            <div class="exp-item-head"><span class="mono exp-no">E / 05</span><span class="mono exp-meta">OFF CLASS</span></div>
+            <h3>平时在做的事</h3>
+            <ul>
+              <li><b>写</b>：20 篇博客文章，其中 12 篇是自己写过的原稿全文——学年论文、新闻稿、推文、讲稿、主持词、课程论文与课堂笔记。</li>
+              <li><b>动</b>：羽毛球、健身、骑行。</li>
+              <li><b>玩</b>：CS2 完美平台 S，三角洲行动 S1 战场统帅、S2 三角洲巅峰。</li>
+            </ul>
+            <p class="quote">「该做的事做完，想玩的事玩明白。」</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 / 个人作品 -->
 <section class="works" id="works">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker mono">03 / WORKS</span>
-      <span class="sec-note mono">四次作业，一个期末项目 · 悬停查看，点击进入</span>
+      <span class="kicker mono">04 / WORKS</span>
+      <span class="sec-note mono">四次作业、一个期末项目 · 悬停查看，点击进入</span>
     </div>
-    <h2 class="works-h display-line" data-split>Selected Works</h2>
+    <h2 class="works-h display-line" data-split data-parallax="95">个人作品</h2>
     <div class="work-list" id="workList">
 
       <a class="work-row" href="index01.html" data-shot="images/work-01.jpg" data-cursor="查看">
@@ -137,94 +240,37 @@
       </a>
 
     </div>
+    <div class="work-extra">
+      <a class="extra-link" href="https://bai1971.github.io/assignment2/" target="_blank" rel="noopener" data-cursor="博客">
+        <span class="mono extra-no">+ 01</span>
+        <span class="extra-main"><b>名睿手记 · 博客站</b><small>20 篇文章、归档、标签与 RSS，可直接打开</small></span>
+        <span class="extra-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="extra-link" id="douyinLink" href="https://www.douyin.com/" target="_blank" rel="noopener" data-cursor="抖音">
+        <span class="mono extra-no">+ 02</span>
+        <span class="extra-main"><b>抖音主页</b><small>财经可视化与日常记录</small></span>
+        <span class="extra-go" aria-hidden="true">↗</span>
+      </a>
+    </div>
     <div class="peek" aria-hidden="true"><img alt="" src="images/work-01.jpg" width="800" height="500"><span class="peek-label mono">PREVIEW</span></div>
   </div>
 </section>
 
-<!-- 04 / 简历：可折叠编号块 -->
-<section class="resume" id="resume">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker mono">04 / RESUME</span>
-      <span class="sec-note mono">话筒、组织、文字与运动，是课表之外时间的主要去向</span>
-    </div>
-    <div class="resume-grid">
-      <aside class="info-card">
-        <h3>基本信息 <span class="mono">/ PROFILE</span></h3>
-        <div class="info-row"><span>学校</span><span>西北大学 · 新闻传播学院</span></div>
-        <div class="info-row"><span>专业</span><span>播音与主持艺术</span></div>
-        <div class="info-row"><span>年级</span><span>2025 级本科生</span></div>
-        <div class="info-row"><span>学号</span><span class="mono">2025106140</span></div>
-        <div class="info-row"><span>校区</span><span>长安校区 · 西安</span></div>
-        <div class="info-row"><span>组织</span><span>院团委组织部（满一年）</span></div>
-        <div class="info-row"><span>社团</span><span>齐越社 · 副社长</span></div>
-        <div class="tags"><span class="tag">主持 / 播报</span><span class="tag">朗诵 / 配音</span><span class="tag">新闻写作</span><span class="tag">网页设计</span><span class="tag">骑行 / 羽毛球</span><span class="tag">健身</span></div>
-      </aside>
+<!-- 分隔：速度感应跑马灯 -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
-      <div class="accordion" id="accordion">
-        <div class="acc-item open">
-          <button class="acc-head" type="button" aria-expanded="true"><span class="mono acc-no">A</span><span class="acc-title">舞台与赛场</span><span class="mono acc-sign">−</span></button>
-          <div class="acc-body"><div class="acc-inner"><ul>
-            <li><b>八场现场</b>：校园舞蹈大赛、校舞会、毕业音乐会暨十佳歌手大赛、团干部素质能力大赛颁奖仪式、峡口红叶季乡村振兴演出、校田径运动会播音员；唐诗主题活动朗诵《唐时明月照我心》，与播音与主持艺术专业同学现场赏读《唐诗里的西咸》。</li>
-            <li><b>学术会议主持</b>：2026 年 12 月 4 日，主持西北大学首届研究生「学术三分钟」演讲比赛决赛（长安校区）。</li>
-            <li><b>五项荣誉</b>：第六届国际大学生配音大赛影视剧与广告组国家级一等奖、第八届中华经典诵读大赛西北大学赛区决赛一等奖（《蜀道难》）、第九届「广播之声」艺术节西安市级初赛金奖、第八届丝路朗诵大会陕西省总展演二等奖、军训「优秀参训学生」。</li>
-          </ul></div></div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-head" type="button" aria-expanded="false"><span class="mono acc-no">B</span><span class="acc-title">组织与社团</span><span class="mono acc-sign">+</span></button>
-          <div class="acc-body"><div class="acc-inner"><ul>
-            <li><b>院团委组织部</b>，任职满一年：会务、材料整理、评奖评优协助。</li>
-            <li><b>齐越社副社长</b>；习语薪悟政治理论学习小组组员兼组长；新闻传播学院第五期青马班成员；西咸融媒新青年团队成员。</li>
-            <li><b>齐越社 2026 纳新演出</b>：参与配音串烧《声演百幕》，演绎《怒火重案》片段；参演朗诵《闪耀吧，青春的火光》。</li>
-          </ul></div></div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-head" type="button" aria-expanded="false"><span class="mono acc-no">C</span><span class="acc-title">内容创作与推普实践</span><span class="mono acc-sign">+</span></button>
-          <div class="acc-body"><div class="acc-inner"><ul>
-            <li><b>「唐诗里的西咸」融媒共创</b>：作为学生代表在第十四届陕西省阅读文化节西咸新区分会场分享实践成果；参与系列内容策划、出镜表达、摄影与文字编辑。该系列累计走访 12 处文化地标、产出 15 集短视频，全网播放量超过 100 万。</li>
-            <li><b>西北大学「启声」团队</b>：赴平利开展「五进」推普实践，参与乡村学堂朗诵指导、普通话表达教学与语言国情调研；在村播基地结合自身游戏主播运营经验，分享平台算法逻辑与内容节奏把控。</li>
-          </ul></div></div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-head" type="button" aria-expanded="false"><span class="mono acc-no">D</span><span class="acc-title">平时在做的事</span><span class="mono acc-sign">+</span></button>
-          <div class="acc-body"><div class="acc-inner"><ul>
-            <li><b>写</b>：20 篇博客文章，其中 12 篇是自己写过的原稿全文——学年论文、新闻稿、推文、讲稿、主持词、课程论文与课堂笔记。</li>
-            <li><b>动</b>：骑行、羽毛球、健身。</li>
-            <li><b>玩</b>：CS2 完美平台 S，三角洲行动 S1 战场统帅、S2 三角洲巅峰。</li>
-          </ul><p class="quote">「该做的事做完，想玩的事玩明白。」</p></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 / 技能巨字 + 速度感应跑马灯 -->
-<section class="skills" id="skills">
-  <div class="sec-head wrap"><span class="kicker mono">05 / TOOLKIT</span><span class="sec-note mono">从写稿到做网页，一点点攒起来的</span></div>
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
-  <div class="wrap skill-cols">
-    <div class="skill-col"><span class="mono">01</span><h3>表达与内容</h3><p>台上讲、稿里写、镜头前说，是花时间最多的一块。</p><div class="skill-tags"><span>主持 / 播报</span><span>朗诵 / 配音</span><span>新闻写作</span><span>推文 / 讲稿</span></div></div>
-    <div class="skill-col"><span class="mono">02</span><h3>网页与交互</h3><p>一个学期从静态博客做到能在开源软件上加功能的项目。</p><div class="skill-tags"><span>HTML / CSS / JS</span><span>three.js</span><span>React + Vite</span><span>Node</span><span>PWA</span></div></div>
-    <div class="skill-col"><span class="mono">03</span><h3>组织与协作</h3><p>会务、材料、评奖评优与融媒共创，习惯把流程理清楚再动手。</p><div class="skill-tags"><span>会务 / 材料</span><span>评奖评优</span><span>内容策划</span><span>摄影 / 编辑</span></div></div>
-  </div>
-</section>
-
-<!-- 06 / 联系 -->
+<!-- 05 / 联系方式 -->
 <footer class="contact" id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker mono">06 / CONTACT</span><span class="sec-note mono">聊点什么，或者看看别的</span></div>
-    <h2 class="contact-h display-line" data-split>一起做点什么。</h2>
-    <p class="contact-p">《新媒体交互设计》第 5 次作业：个人简历 + 作品集。下面是这学期做过的页面和课程作品站。</p>
-    <div class="contact-actions">
-      <a class="btn-magnet" href="https://github.com/BAI1971/assignment5" target="_blank" rel="noopener" data-cursor="源码"><span>看这个站的源码 <i aria-hidden="true">↗</i></span></a>
-      <a class="btn-plain" href="#top" data-cursor="顶部">回到顶部 ↑</a>
-    </div>
-    <div class="foot-links">
-      <a href="https://bai1971.github.io/assignment2/" target="_blank" rel="noopener">作业 2 <span>↗</span></a>
-      <a href="https://bai1971.github.io/assignment3/" target="_blank" rel="noopener">作业 3 <span>↗</span></a>
-      <a href="https://bai1971.github.io/assignment4/" target="_blank" rel="noopener">作业 4 <span>↗</span></a>
-      <a href="https://bai1971.github.io/opengym-baishi/" target="_blank" rel="noopener">openGym <span>↗</span></a>
-      <a href="https://nwu-newmedia-2026.pages.dev/" target="_blank" rel="noopener">课程作品站 <span>↗</span></a>
+    <div class="sec-head"><span class="kicker mono">05 / CONTACT</span><span class="sec-note mono">只留一个能找到我的地方</span></div>
+    <h2 class="contact-h display-line" data-split data-parallax="120">联系方式</h2>
+    <div class="mail-block reveal">
+      <span class="mail-label mono">EMAIL / 邮箱</span>
+      <a class="mail-link" id="mailLink" href="mailto:2247024901@qq.com" data-cursor="发邮件">2247024901@qq.com</a>
+      <div class="mail-actions">
+        <button class="copy-btn" id="copyMail" type="button" data-cursor="复制"><span>复制邮箱</span> <i aria-hidden="true">↗</i></button>
+        <span class="mail-note mono" id="mailNote" aria-live="polite">点击邮箱可直接写信</span>
+      </div>
     </div>
     <div class="foot-bottom mono">
       <span>© 2026 白名睿 · 西北大学新闻传播学院</span>
